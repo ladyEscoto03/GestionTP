@@ -5,6 +5,6 @@ namespace WebAPI.Services
 {
     public interface IUserService
     {
-        Task<User> CreateUserAsync(CreateUserDto dto);
+        Task<CreateUserDto> CreateUserAsync(CreateUserDto dto);
     }
 }

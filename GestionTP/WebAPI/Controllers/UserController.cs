@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Metadata.Ecma335;
 using WebAPI.DTOs;
 using WebAPI.Models;
 using WebAPI.Services;
@@ -69,11 +70,7 @@ public class UserController(IUserService userService, WebAPIContext _context) : 
     {
         var newUser = await userService.CreateUserAsync(user);
 
-        return CreatedAtAction(
-            "GetUser",
-            new { id = newUser.Id },
-            newUser
-        );
+        return Ok(newUser);
     }
 
     // DELETE: api/User/5

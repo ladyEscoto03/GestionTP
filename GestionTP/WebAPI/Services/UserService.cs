@@ -11,7 +11,7 @@ namespace WebAPI.Services
         {
             _context = context;
         }
-        public async Task<User> CreateUserAsync(CreateUserDto dto)
+        public async Task<CreateUserDto> CreateUserAsync(CreateUserDto dto)
         {
             User user= new User();
 
@@ -20,12 +20,16 @@ namespace WebAPI.Services
             user.Password= dto.Password;
             user.CreatedDate= DateTime.Now;
             user.Enabled= true;
-            user.RoleId = 1;
+
+            var role = await _context.Roles.FindAsync(1);
+
+
+            user.Role = role;
 
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
 
-            return user;
+            return dto;
         }
     }
 }
