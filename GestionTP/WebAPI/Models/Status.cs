@@ -10,5 +10,7 @@ namespace WebAPI.Models
         public string Name { get; set; }
 
         public string ApplicationEntity { get; set; }
+
+        public ICollection<Project> Projects { get; set; } = new List<Project>();
     }
 }
