@@ -23,5 +23,7 @@ namespace WebAPI.Models
         public int ResponsibleUserId { get; set; }
         public User ResponsibleUser { get; set; } = null!;
 
+        public ICollection<Task> Tasks { get; set; } = new List<Task>();
+
     }
 }

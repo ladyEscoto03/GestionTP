@@ -12,5 +12,6 @@ namespace WebAPI.Models
         public string ApplicationEntity { get; set; }
 
         public ICollection<Project> Projects { get; set; } = new List<Project>();
+        public ICollection<Task> Tasks { get; set; } = new List<Task>();
     }
 }

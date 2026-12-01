@@ -21,5 +21,6 @@ namespace WebAPI.Models
         public Role Role { get; set; }
 
         public ICollection<Project> ResponsibleProjects { get; set; } = new List<Project>();
+        public ICollection<Task> AssignedTasks { get; set; } = new List<Task>();
     }
 }
