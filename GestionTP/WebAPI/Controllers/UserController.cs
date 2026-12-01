@@ -1,16 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebAPI.DTOs;
 using WebAPI.Models;
+using WebAPI.Services;
 
 [Route("api/[controller]")]
 [ApiController]
-public class UserController : ControllerBase
+public class UserController(IUserService userService, WebAPIContext _context) : ControllerBase
 {
-    private readonly WebAPIContext _context;
-    public UserController(WebAPIContext context)
-    {
-        _context = context;
-    }
+   
 
     // GET: api/User
     [HttpGet]
@@ -67,12 +65,15 @@ public class UserController : ControllerBase
     // POST: api/User
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<User>> PostUser(User user)
+    public async Task<ActionResult<User>> PostUser(CreateUserDto user)
     {
-        _context.Users.Add(user);
-        await _context.SaveChangesAsync();
+        var newUser = await userService.CreateUserAsync(user);
 
-        return CreatedAtAction("GetUser", new { id = user.Id }, user);
+        return CreatedAtAction(
+            "GetUser",
+            new { id = newUser.Id },
+            newUser
+        );
     }
 
     // DELETE: api/User/5
