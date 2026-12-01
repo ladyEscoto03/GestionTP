@@ -1,4 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("WebAPIContext") ?? throw new InvalidOperationException("Connection string 'WebAPIContext' not found.");
+
+builder.Services.AddDbContext<WebAPIContext>(options => options.UseSqlServer(connectionString));
 
 // Add services to the container.
 
