@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.Models;
+using Task = WebAPI.Models.Task;
 
 [Route("api/[controller]")]
 [ApiController]
