@@ -2,9 +2,9 @@
 {
     public record CreateUserDto(string Name, string Email, string Password);
 
-    public record GetUsersDto(string Name, string Email, DateTime CreatedAt, bool Enabled);
+    public record GetUsersDto(int Id, string Name, string Email, DateTime CreatedAt, bool Enabled);
 
-    public record GetUserDto( string Name, string Email,  DateTime CreatedAt, bool Enabled);
+    public record GetUserDto( int Id ,string Name, string Email,  DateTime CreatedAt, bool Enabled);
 
 
     public record UpdateUserDto(string Name, string Email, bool Enabled);

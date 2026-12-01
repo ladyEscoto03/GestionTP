@@ -36,6 +36,7 @@ namespace WebAPI.Services
         {
 
             return await _context.Users .Where(u => u.Enabled) .Select(u => new GetUsersDto(
+                u.Id,
                 u.Name,
                 u.Email,
                 u.CreatedDate,
@@ -47,6 +48,7 @@ namespace WebAPI.Services
             return await _context.Users
                 .Where(u => u.Id == id)
                 .Select(u => new GetUsersDto(
+                    u.Id,
                     u.Name,
                     u.Email,
                     u.CreatedDate,
