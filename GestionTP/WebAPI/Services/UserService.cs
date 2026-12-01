@@ -1,5 +1,6 @@
 ﻿using WebAPI.DTOs;
 using WebAPI.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace WebAPI.Services
 {
@@ -30,6 +31,18 @@ namespace WebAPI.Services
             await _context.SaveChangesAsync();
 
             return dto;
+        }
+        public async Task<List<GetUsersDto>> GetUsersAsync()
+        {
+           
+            return await _context.Users
+                .Select(u => new GetUsersDto(
+                    u.Name,
+                    u.Email,
+                    u.CreatedDate,
+                    u.Enabled
+                ))
+                .ToListAsync();
         }
     }
 }

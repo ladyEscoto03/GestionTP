@@ -13,9 +13,12 @@ public class UserController(IUserService userService, WebAPIContext _context) : 
 
     // GET: api/User
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<User>>> GetUser()
+    [HttpGet]
+    public async Task<ActionResult<List<GetUsersDto>>> GetUsers()
     {
-        return await _context.Users.ToListAsync();
+        var users = await userService.GetUsersAsync();
+
+        return Ok(users);
     }
 
     // GET: api/User/5
