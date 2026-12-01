@@ -4,4 +4,8 @@
 
     public record GetUsersDto(string Name, string Email, DateTime CreatedAt, bool Enabled);
 
+    public record GetUserDto( string Name, string Email,  DateTime CreatedAt, bool Enabled);
+
+
+
 }

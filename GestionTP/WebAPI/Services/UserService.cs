@@ -44,5 +44,17 @@ namespace WebAPI.Services
                 ))
                 .ToListAsync();
         }
+        public async Task<GetUsersDto?> GetUserByIdAsync(int id)
+        {
+            return await _context.Users
+                .Where(u => u.Id == id)
+                .Select(u => new GetUsersDto(
+                    u.Name,
+                    u.Email,
+                    u.CreatedDate,
+                    u.Enabled
+                ))
+                .FirstOrDefaultAsync();
+        }
     }
 }

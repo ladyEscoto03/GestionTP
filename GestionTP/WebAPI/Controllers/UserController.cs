@@ -7,32 +7,31 @@ using WebAPI.Services;
 
 [Route("api/[controller]")]
 [ApiController]
-public class UserController(IUserService userService, WebAPIContext _context) : ControllerBase
+public class UserController(IUserService _userService, WebAPIContext _context) : ControllerBase
 {
    
 
     // GET: api/User
     [HttpGet]
-    [HttpGet]
     public async Task<ActionResult<List<GetUsersDto>>> GetUsers()
     {
-        var users = await userService.GetUsersAsync();
+        var users = await _userService.GetUsersAsync();
 
         return Ok(users);
     }
 
     // GET: api/User/5
-    [HttpGet("{id}")]
-    public async Task<ActionResult<User>> GetUser(int id)
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<GetUsersDto>> GetUser( int id)
     {
-        var user = await _context.Users.FindAsync(id);
+        var user = await _userService.GetUserByIdAsync(id);
 
         if (user == null)
         {
             return NotFound();
         }
 
-        return user;
+        return Ok(user);
     }
 
     // PUT: api/User/5
@@ -71,7 +70,7 @@ public class UserController(IUserService userService, WebAPIContext _context) : 
     [HttpPost]
     public async Task<ActionResult<User>> PostUser(CreateUserDto user)
     {
-        var newUser = await userService.CreateUserAsync(user);
+        var newUser = await _userService.CreateUserAsync(user);
 
         return Ok(newUser);
     }

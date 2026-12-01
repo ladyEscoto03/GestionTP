@@ -8,5 +8,7 @@ namespace WebAPI.Services
         Task<CreateUserDto> CreateUserAsync(CreateUserDto dto);
 
         Task<List<GetUsersDto>> GetUsersAsync();
+
+        Task<GetUsersDto?> GetUserByIdAsync(int id);
     }
 }
