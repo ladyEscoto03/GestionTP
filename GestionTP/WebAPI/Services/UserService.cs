@@ -56,5 +56,23 @@ namespace WebAPI.Services
                 ))
                 .FirstOrDefaultAsync();
         }
+        public async Task<bool> UpdateUserAsync(int id, UpdateUserDto dto)
+        {
+            var user = await _context.Users.FindAsync(id);
+
+            if (user == null)
+            {
+                return false;
+            }
+
+            user.Name = dto.Name;
+            user.Email = dto.Email;
+            user.Enabled = dto.Enabled;
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+    
     }
 }
