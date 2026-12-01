@@ -34,15 +34,13 @@ namespace WebAPI.Services
         }
         public async Task<List<GetUsersDto>> GetUsersAsync()
         {
-           
-            return await _context.Users
-                .Select(u => new GetUsersDto(
-                    u.Name,
-                    u.Email,
-                    u.CreatedDate,
-                    u.Enabled
-                ))
-                .ToListAsync();
+
+            return await _context.Users .Where(u => u.Enabled) .Select(u => new GetUsersDto(
+                u.Name,
+                u.Email,
+                u.CreatedDate,
+                u.Enabled
+                )).ToListAsync();
         }
         public async Task<GetUsersDto?> GetUserByIdAsync(int id)
         {
@@ -73,6 +71,22 @@ namespace WebAPI.Services
 
             return true;
         }
-    
+
+        public async Task<bool> DisableUserAsync(int id)
+        {
+            var user = await _context.Users.FindAsync(id);
+
+            if (user == null)
+            {
+                return false;
+            }
+
+            user.Enabled = false;
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
     }
 }

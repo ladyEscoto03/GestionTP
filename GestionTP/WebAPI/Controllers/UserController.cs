@@ -63,17 +63,15 @@ public class UserController(IUserService _userService, WebAPIContext _context) :
     }
 
     // DELETE: api/User/5
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteUser(int? id)
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteUser( int id)
     {
-        var user = await _context.Users.FindAsync(id);
-        if (user == null)
+        var disabled = await _userService.DisableUserAsync(id);
+
+        if (!disabled)
         {
             return NotFound();
         }
-
-        _context.Users.Remove(user);
-        await _context.SaveChangesAsync();
 
         return NoContent();
     }

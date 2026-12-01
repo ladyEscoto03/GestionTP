@@ -12,5 +12,7 @@ namespace WebAPI.Services
         Task<GetUsersDto?> GetUserByIdAsync(int id);
 
         Task<bool> UpdateUserAsync(int id, UpdateUserDto dto);
+
+        Task<bool> DisableUserAsync(int id);
     }
 }
