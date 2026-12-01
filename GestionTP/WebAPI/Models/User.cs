@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
 namespace WebAPI.Models
 {
@@ -14,5 +15,9 @@ namespace WebAPI.Models
         public DateTime CreatedDate { get; set; }
 
         public bool Enabled { get; set; }
+
+        public int RoleId { get; set; }
+
+        public Role Role { get; set; }
     }
 }
