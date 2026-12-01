@@ -1,6 +1,5 @@
 ﻿namespace WebAPI.DTOs
 {
-    public class UserDto
-    {
-    }
+    public record CreateUserDto(string Name, string Email, string Password);
+    
 }
