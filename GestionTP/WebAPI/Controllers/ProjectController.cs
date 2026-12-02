@@ -1,16 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebAPI.DTOs;
 using WebAPI.Models;
+using WebAPI.Services;
 
 [Route("api/[controller]")]
 [ApiController]
-public class ProjectController : ControllerBase
+public class ProjectController (IProjectService _projectService, WebAPIContext _context) : ControllerBase
 {
-    private readonly WebAPIContext _context;
-    public ProjectController(WebAPIContext context)
-    {
-        _context = context;
-    }
+   
 
     // GET: api/Project
     [HttpGet]
@@ -67,12 +65,13 @@ public class ProjectController : ControllerBase
     // POST: api/Project
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<Project>> PostProject(Project project)
+    public async Task<ActionResult<Project>> PostProject(CreatedProjectDto project)
     {
-        _context.Projects.Add(project);
-        await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetProject", new { id = project.Id }, project);
+        var newProject = await _projectService.CreateProjectAsync(project);
+
+        return Ok(newProject);
+      
     }
 
     // DELETE: api/Project/5
