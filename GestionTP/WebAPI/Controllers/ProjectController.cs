@@ -8,8 +8,7 @@ using WebAPI.Services;
 [ApiController]
 public class ProjectController (IProjectService _projectService, WebAPIContext _context) : ControllerBase
 {
-   
-
+  
     // GET: api/Project
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Project>>> GetProject()
@@ -63,7 +62,6 @@ public class ProjectController (IProjectService _projectService, WebAPIContext _
     }
 
     // DELETE: api/Project/5
-    // DELETE: api/User/5
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteProject(int id)
     {
