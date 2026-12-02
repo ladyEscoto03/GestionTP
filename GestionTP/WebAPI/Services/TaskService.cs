@@ -2,6 +2,7 @@
 using WebAPI.DTOs;
 using WebAPI.Models;
 using Task = WebAPI.Models.Task;
+using Microsoft.EntityFrameworkCore;
 
 namespace WebAPI.Services
 {
@@ -40,6 +41,38 @@ namespace WebAPI.Services
             await _context.SaveChangesAsync();
 
             return dto;
+        }
+
+
+        public async Task<List<GetTasksDto>> GetTasksAsync()
+        {
+
+            return await _context.Tasks.Select(t=> new GetTasksDto(
+                t.Id,
+                t.Title,
+                t.Description,
+                t.CreatedAt,
+                t.DueDate,
+                t.Status.Name,
+                t.AssignedUser.Name,
+                t.Project.Name,
+                t.Priority.Name
+                )).ToListAsync();
+        }
+        public async Task<GetTasksDto?> GetTaskByIdAsync(int id)
+        {
+            return await _context.Tasks.Where(t=>t.Id==id) .Select(t => new GetTasksDto(
+              t.Id,
+              t.Title,
+              t.Description,
+              t.CreatedAt,
+              t.DueDate,
+              t.Status.Name,
+              t.AssignedUser.Name,
+              t.Project.Name,
+              t.Priority.Name
+              )).FirstOrDefaultAsync();
+           
         }
     }
 }

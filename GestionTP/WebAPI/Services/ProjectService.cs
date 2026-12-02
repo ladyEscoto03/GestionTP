@@ -56,7 +56,7 @@ namespace WebAPI.Services
         }
         public async Task<GetProjectsDto?> GetProjectByIdAsync(int id)
         {
-            return await _context.Projects.Where(p => p.IsDeleted == false).Select(p => new GetProjectsDto(
+            return await _context.Projects.Where(p => p.IsDeleted == false&& p.Id==id).Select(p => new GetProjectsDto(
                      p.Id,
                      p.Name,
                      p.Description,

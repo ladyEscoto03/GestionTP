@@ -14,21 +14,23 @@ public class TaskController(ITaskService _taskService, WebAPIContext _context) :
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Task>>> GetTask()
     {
-        return await _context.Tasks.ToListAsync();
+        var tasks = await _taskService.GetTasksAsync();
+
+        return Ok(tasks);
     }
 
     // GET: api/Task/5
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     public async Task<ActionResult<Task>> GetTask(int id)
     {
-        var task = await _context.Tasks.FindAsync(id);
+        var task = await _taskService.GetTaskByIdAsync(id);
 
         if (task == null)
         {
             return NotFound();
         }
 
-        return task;
+        return Ok(task);
     }
 
     // PUT: api/Task/5
