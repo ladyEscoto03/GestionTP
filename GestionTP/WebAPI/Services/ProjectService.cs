@@ -68,5 +68,32 @@ namespace WebAPI.Services
                      )).FirstOrDefaultAsync();
         }
 
+        public async Task<bool> UpdateProjectAsync(int id, UpdateProjectDto dto)
+        {
+            var project = await _context.Projects.FindAsync(id);
+
+            if (project == null)
+            {
+                return false;
+            }
+            project.Name = dto.Name;
+            project.Description= dto.Description;
+
+            project.StartDate = dto.StartDate;
+
+            project.EstimatedCompletionDate = dto.EstimatedCompletionDate;
+
+            var status= await _context.Statuses.FindAsync(dto.StatusId);
+            var user = await _context.Users.FindAsync(dto.ResponsibleUserId);
+
+            project.Status = status;
+
+            project.ResponsibleUser = user;
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
     }
 }

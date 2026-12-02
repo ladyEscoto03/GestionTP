@@ -20,7 +20,7 @@ public class ProjectController (IProjectService _projectService, WebAPIContext _
     }
 
     // GET: api/Project/5
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     public async Task<ActionResult<Project>> GetProject(int id)
     {
         var project = await _projectService.GetProjectByIdAsync(id);
@@ -35,34 +35,20 @@ public class ProjectController (IProjectService _projectService, WebAPIContext _
 
     // PUT: api/Project/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPut("{id}")]
-    public async Task<IActionResult> PutProject(int? id, Project project)
+   
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> PutProject(int id,UpdateProjectDto dto)
     {
-        if (id != project.Id)
-        {
-            return BadRequest();
-        }
+        var updated = await _projectService.UpdateProjectAsync(id, dto);
 
-        _context.Entry(project).State = EntityState.Modified;
-
-        try
+        if (!updated)
         {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!ProjectExists(id))
-            {
-                return NotFound();
-            }
-            else
-            {
-                throw;
-            }
+            return NotFound();
         }
 
         return NoContent();
     }
+
 
     // POST: api/Project
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
