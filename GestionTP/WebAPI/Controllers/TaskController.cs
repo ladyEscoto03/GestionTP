@@ -65,20 +65,13 @@ public class TaskController(ITaskService _taskService, WebAPIContext _context) :
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteTask(int? id)
     {
-        var task = await _context.Tasks.FindAsync(id);
-        if (task == null)
+        var task = await _taskService.DeleteTaskAsync(id);
+        if (task == false)
         {
             return NotFound();
         }
-
-        _context.Tasks.Remove(task);
-        await _context.SaveChangesAsync();
-
-        return NoContent();
+        return Ok();
     }
 
-    private bool TaskExists(int? id)
-    {
-        return _context.Tasks.Any(e => e.Id == id);
-    }
+
 }

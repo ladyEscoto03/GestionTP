@@ -11,6 +11,6 @@ namespace WebAPI.Services
 
         Task<bool> UpdateTaskAsync(int id, UpdateTaskDto dto);
 
-        Task<bool> DeleteTaskAsync(int id);
+        Task<bool> DeleteTaskAsync(int? id);
     }
 }
