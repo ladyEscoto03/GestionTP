@@ -6,6 +6,7 @@ var connectionString = builder.Configuration.GetConnectionString("WebAPIContext"
 builder.Services.AddDbContext<WebAPIContext>(options => options.UseSqlServer(connectionString));
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProjectService, ProjectService>();
+builder.Services.AddScoped<ITaskService,TaskService>();
 
 
 // Add services to the container.
