@@ -43,7 +43,7 @@ namespace WebAPI.Services
         public async Task<List<GetProjectsDto>> GetProjectsAsync()
         {
 
-            return await _context.Projects.Select(p => new GetProjectsDto(
+            return await _context.Projects.Where(p=>p.IsDeleted==false).Select(p => new GetProjectsDto(
                 p.Id,
                 p.Name,
                 p.Description,
@@ -56,7 +56,7 @@ namespace WebAPI.Services
         }
         public async Task<GetProjectsDto?> GetProjectByIdAsync(int id)
         {
-            return await _context.Projects.Select(p => new GetProjectsDto(
+            return await _context.Projects.Where(p => p.IsDeleted == false).Select(p => new GetProjectsDto(
                      p.Id,
                      p.Name,
                      p.Description,
@@ -89,6 +89,22 @@ namespace WebAPI.Services
             project.Status = status;
 
             project.ResponsibleUser = user;
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<bool> DisableProjectAsync(int id)
+        {
+            var project = await _context.Projects.FindAsync(id);
+
+            if (project == null)
+            {
+                return false;
+            }
+
+            project.IsDeleted = true;
 
             await _context.SaveChangesAsync();
 

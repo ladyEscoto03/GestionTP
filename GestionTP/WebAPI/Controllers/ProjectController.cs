@@ -63,23 +63,18 @@ public class ProjectController (IProjectService _projectService, WebAPIContext _
     }
 
     // DELETE: api/Project/5
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteProject(int? id)
+    // DELETE: api/User/5
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteProject(int id)
     {
-        var project = await _context.Projects.FindAsync(id);
-        if (project == null)
+        var disabled = await _projectService.DisableProjectAsync(id);
+
+        if (!disabled)
         {
             return NotFound();
         }
 
-        _context.Projects.Remove(project);
-        await _context.SaveChangesAsync();
-
         return NoContent();
     }
 
-    private bool ProjectExists(int? id)
-    {
-        return _context.Projects.Any(e => e.Id == id);
-    }
 }
