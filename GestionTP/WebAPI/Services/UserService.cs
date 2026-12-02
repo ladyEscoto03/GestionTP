@@ -22,7 +22,7 @@ namespace WebAPI.Services
             user.CreatedDate= DateTime.Now;
             user.Enabled= true;
 
-            var role = await _context.Roles.FindAsync(1);
+            var role = await _context.Roles.Where(r=>r.Name==dto.Role).FirstOrDefaultAsync();
 
 
             user.Role = role;
