@@ -16,6 +16,7 @@ namespace WebAPI.Models
         public DateTime? EstimatedCompletionDate { get; set; }
 
         public DateTime CreatedAt { get; set; }
+        public bool IsDeleted { get; set; }
 
         public int StatusId { get; set; }
         public Status Status { get; set; } = null!;
