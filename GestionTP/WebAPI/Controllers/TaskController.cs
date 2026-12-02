@@ -35,30 +35,14 @@ public class TaskController(ITaskService _taskService, WebAPIContext _context) :
 
     // PUT: api/Task/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPut("{id}")]
-    public async Task<IActionResult> PutTask(int? id, Task task)
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> PutProject(int id, UpdateTaskDto dto)
     {
-        if (id != task.Id)
-        {
-            return BadRequest();
-        }
+        var updated = await _taskService.UpdateTaskAsync(id, dto);
 
-        _context.Entry(task).State = EntityState.Modified;
-
-        try
+        if (!updated)
         {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!TaskExists(id))
-            {
-                return NotFound();
-            }
-            else
-            {
-                throw;
-            }
+            return NotFound();
         }
 
         return NoContent();

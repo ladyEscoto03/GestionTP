@@ -74,5 +74,41 @@ namespace WebAPI.Services
               )).FirstOrDefaultAsync();
            
         }
+
+        public async Task<bool> UpdateTaskAsync(int id, UpdateTaskDto dto)
+        {
+            var task = await _context.Tasks.FindAsync(id);
+
+            if (task == null)
+            {
+                return false;
+            }
+
+           
+        
+            task.Title = dto.Title;
+            task.Description = dto.Description;
+            task.DueDate = dto.DueDate;
+
+
+            var status = await _context.Statuses.FindAsync(dto.StatusId);
+            task.Status = status;
+
+            var user = await _context.Users.FindAsync(dto.ResponsibleUserId);
+            task.AssignedUser = user;
+
+            var priority = await _context.Priorities.FindAsync(dto.PriorityId);
+            task.Priority = priority;
+
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
+        public Task<bool> DeleteTaskAsync(int id)
+        {
+            
+        }
     }
 }
