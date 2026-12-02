@@ -62,7 +62,7 @@ public class TaskController(ITaskService _taskService, WebAPIContext _context) :
 
 
     // DELETE: api/Task/5
-    [HttpDelete("{id}")]
+    [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteTask(int? id)
     {
         var task = await _taskService.DeleteTaskAsync(id);
