@@ -1,0 +1,9 @@
+﻿using WebAPI.DTOs;
+
+namespace WebAPI.Services
+{
+    public interface IProjectService
+    {
+        Task<CreatedProjectDto> CreateProjectAsync(CreatedProjectDto dto);
+    }
+}
