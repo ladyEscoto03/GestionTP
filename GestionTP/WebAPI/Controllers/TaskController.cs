@@ -1,17 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebAPI.DTOs;
 using WebAPI.Models;
+using WebAPI.Services;
 using Task = WebAPI.Models.Task;
 
 [Route("api/[controller]")]
 [ApiController]
-public class TaskController : ControllerBase
+public class TaskController(ITaskService _taskService, WebAPIContext _context) : ControllerBase
 {
-    private readonly WebAPIContext _context;
-    public TaskController(WebAPIContext context)
-    {
-        _context = context;
-    }
 
     // GET: api/Task
     [HttpGet]
@@ -68,13 +65,15 @@ public class TaskController : ControllerBase
     // POST: api/Task
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<Task>> PostTask(Task task)
+    public async Task<ActionResult<Task>> PostTask(CreateTask task)
     {
-        _context.Tasks.Add(task);
-        await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetTask", new { id = task.Id }, task);
+        var newTask = await _taskService.CreateTaskAsync(task);
+
+        return Ok(newTask);
+
     }
+
 
     // DELETE: api/Task/5
     [HttpDelete("{id}")]
