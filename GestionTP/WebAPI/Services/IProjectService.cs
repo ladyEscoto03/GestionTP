@@ -6,5 +6,7 @@ namespace WebAPI.Services
     {
         Task<CreatedProjectDto> CreateProjectAsync(CreatedProjectDto dto);
         Task<List<GetProjectsDto>> GetProjectsAsync();
+        Task<GetProjectsDto?> GetProjectByIdAsync(int id);
+
     }
 }

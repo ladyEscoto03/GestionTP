@@ -54,6 +54,19 @@ namespace WebAPI.Services
                 p.ResponsibleUserId
                 )).ToListAsync();
         }
+        public async Task<GetProjectsDto?> GetProjectByIdAsync(int id)
+        {
+            return await _context.Projects.Select(p => new GetProjectsDto(
+                     p.Id,
+                     p.Name,
+                     p.Description,
+                     p.StartDate,
+                     p.EstimatedCompletionDate,
+                     p.CreatedAt,
+                     p.StatusId,
+                     p.ResponsibleUserId
+                     )).FirstOrDefaultAsync();
+        }
 
     }
 }

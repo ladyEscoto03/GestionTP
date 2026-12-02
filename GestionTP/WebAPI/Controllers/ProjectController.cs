@@ -23,14 +23,14 @@ public class ProjectController (IProjectService _projectService, WebAPIContext _
     [HttpGet("{id}")]
     public async Task<ActionResult<Project>> GetProject(int id)
     {
-        var project = await _context.Projects.FindAsync(id);
+        var project = await _projectService.GetProjectByIdAsync(id);
 
         if (project == null)
         {
             return NotFound();
         }
 
-        return project;
+        return Ok(project);
     }
 
     // PUT: api/Project/5
