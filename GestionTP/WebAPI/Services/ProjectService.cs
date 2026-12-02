@@ -1,5 +1,6 @@
 ﻿using WebAPI.DTOs;
 using WebAPI.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace WebAPI.Services
 {
@@ -38,6 +39,21 @@ namespace WebAPI.Services
 
 
         }
-       
+
+        public async Task<List<GetProjectsDto>> GetProjectsAsync()
+        {
+
+            return await _context.Projects.Select(p => new GetProjectsDto(
+                p.Id,
+                p.Name,
+                p.Description,
+                p.StartDate,
+                p.EstimatedCompletionDate,
+                p.CreatedAt,
+                p.StatusId,
+                p.ResponsibleUserId
+                )).ToListAsync();
+        }
+
     }
 }

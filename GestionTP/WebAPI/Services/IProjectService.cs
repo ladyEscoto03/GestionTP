@@ -5,5 +5,6 @@ namespace WebAPI.Services
     public interface IProjectService
     {
         Task<CreatedProjectDto> CreateProjectAsync(CreatedProjectDto dto);
+        Task<List<GetProjectsDto>> GetProjectsAsync();
     }
 }

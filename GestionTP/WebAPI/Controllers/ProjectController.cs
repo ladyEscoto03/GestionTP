@@ -14,7 +14,9 @@ public class ProjectController (IProjectService _projectService, WebAPIContext _
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Project>>> GetProject()
     {
-        return await _context.Projects.ToListAsync();
+        var projects = await _projectService.GetProjectsAsync();
+
+        return Ok(projects);
     }
 
     // GET: api/Project/5
