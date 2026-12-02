@@ -50,8 +50,8 @@ namespace WebAPI.Services
                 p.StartDate,
                 p.EstimatedCompletionDate,
                 p.CreatedAt,
-                p.StatusId,
-                p.ResponsibleUserId
+                p.Status.Name,
+                p.ResponsibleUser.Name
                 )).ToListAsync();
         }
         public async Task<GetProjectsDto?> GetProjectByIdAsync(int id)
@@ -63,8 +63,8 @@ namespace WebAPI.Services
                      p.StartDate,
                      p.EstimatedCompletionDate,
                      p.CreatedAt,
-                     p.StatusId,
-                     p.ResponsibleUserId
+                     p.Status.Name,
+                     p.ResponsibleUser.Name
                      )).FirstOrDefaultAsync();
         }
 
