@@ -1,4 +1,5 @@
-﻿using GestionTP.Services;
+﻿using GestionTP.Models;
+using GestionTP.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GestionTP.Controllers
@@ -15,9 +16,19 @@ namespace GestionTP.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var usuarios = await _userService.GetUsers();
+            var users = await _userService.GetUsers();
+            var model = users.Select(u => new UserViewModel
+            {
+                Id = u.Id,
+                Name = u.Name,
+                Email = u.Email,
+                CreatedAt = u.CreatedAt,
+                Enabled = u.Enabled
+            }).ToList();
 
-            return View(usuarios);
+            return View(model);
+
+         
         }
 
     }

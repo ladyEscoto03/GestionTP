@@ -1,6 +1,6 @@
 ﻿namespace GestionTP.Models
 {
-    public class UsuarioViewModel
+    public class UserViewModel
     {
         public int Id { get; set; }
 
