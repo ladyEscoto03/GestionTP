@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="GestionTP/GestionTP.csproj" Id="1abeb758-f7d5-4fe2-8cc8-7052a30dab2d" />
   <Project Path="WebAPI/WebAPI.csproj" />
 </Solution>
