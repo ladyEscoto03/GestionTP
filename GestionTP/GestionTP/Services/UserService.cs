@@ -1,4 +1,5 @@
 ﻿using GestionTP.DTOs;
+using GestionTP.Models;
 
 namespace GestionTP.Services
 {
@@ -22,9 +23,12 @@ namespace GestionTP.Services
             throw new NotImplementedException();
         }
 
-        public Task<List<GetUsersDto>> GetUsers()
+        public async Task<List<GetUsersDto>> GetUsers()
         {
-            throw new NotImplementedException();
+            var response = await _httpClient
+         .GetFromJsonAsync<List<GetUsersDto>>("api/users");
+
+            return response;
         }
 
         public Task<bool> UpdateUser(int id, UpdateUserDto model)
