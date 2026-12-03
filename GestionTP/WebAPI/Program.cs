@@ -7,7 +7,7 @@ builder.Services.AddDbContext<WebAPIContext>(options => options.UseSqlServer(con
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<ITaskService,TaskService>();
-
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 // Add services to the container.
 
