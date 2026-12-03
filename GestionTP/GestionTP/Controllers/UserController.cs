@@ -17,7 +17,7 @@ namespace GestionTP.Controllers
         public async Task<IActionResult> Index()
         {
             var users = await _userService.GetUsers();
-            var model = users.Select(u => new UserViewModel
+            var model = users.Select(u => new User
             {
                 Id = u.Id,
                 Name = u.Name,
