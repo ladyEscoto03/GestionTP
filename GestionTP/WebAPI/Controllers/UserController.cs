@@ -5,7 +5,7 @@ using WebAPI.DTOs;
 using WebAPI.Models;
 using WebAPI.Services;
 
-[Route("api/[controller]")]
+[Route("api/[controller]/[action]")]
 [ApiController]
 public class UserController(IUserService _userService, WebAPIContext _context) : ControllerBase
 {
