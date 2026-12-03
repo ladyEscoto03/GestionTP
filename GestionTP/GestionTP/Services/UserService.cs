@@ -26,7 +26,7 @@ namespace GestionTP.Services
         public async Task<List<GetUsersDto>> GetUsers()
         {
             var response = await _httpClient
-        .GetFromJsonAsync<List<GetUsersDto>>("api/users/GetUsers");
+        .GetFromJsonAsync<List<GetUsersDto>>("/api/User/GetUsers");
 
             return response;
         }
