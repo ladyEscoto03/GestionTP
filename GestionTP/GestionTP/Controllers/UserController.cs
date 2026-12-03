@@ -1,14 +1,24 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using GestionTP.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GestionTP.Controllers
 {
     public class UserController : Controller
     {
 
+        private readonly IUserService _userService;
 
-        public IActionResult Index()
+        public UserController(IUserService userService)
         {
-            return View();
+            _userService = userService;
         }
+
+        public async Task<IActionResult> Index()
+        {
+            var usuarios = await _userService.GetUsers();
+
+            return View(usuarios);
+        }
+
     }
 }
