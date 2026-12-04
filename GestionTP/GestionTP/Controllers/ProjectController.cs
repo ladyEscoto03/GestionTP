@@ -1,4 +1,5 @@
-﻿using GestionTP.Models;
+﻿using GestionTP.DTOs;
+using GestionTP.Models;
 using GestionTP.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -46,18 +47,19 @@ namespace GestionTP.Controllers
         }
 
         // POST: ProjectController/Create
+
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<IActionResult> Create(CreatedProjectDto model)
         {
-            try
+            var result = await _projectService.CreateProjectAsync(model);
+
+            if (result)
             {
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Index");
             }
-            catch
-            {
-                return View();
-            }
+            return View(model);
         }
 
         // GET: ProjectController/Edit/5
