@@ -13,9 +13,11 @@ namespace GestionTP.Services
         }
 
 
-        public Task<bool> CreateUser(CreateUserDto model)
+        public async Task<bool> CreateUser(CreateUserDto model)
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.PostAsJsonAsync("/api/User/CreateUser", model);
+
+            return response.IsSuccessStatusCode;
         }
 
         public Task<GetUserDto> GetUser(int id)
