@@ -42,17 +42,30 @@ namespace WebAPI.Services
 
         public async Task<List<GetProjectsDto>> GetProjectsAsync()
         {
-
-            return await _context.Projects.Where(p=>p.IsDeleted==false).Select(p => new GetProjectsDto(
-                p.Id,
-                p.Name,
-                p.Description,
-                p.StartDate,
-                p.EstimatedCompletionDate,
-                p.CreatedAt,
-                p.Status.Name,
-                p.ResponsibleUser.Name
-                )).ToListAsync();
+            return await _context.Projects
+                .Where(p => !p.IsDeleted)
+                .Select(p => new GetProjectsDto(
+                    p.Id,
+                    p.Name,
+                    p.Description,
+                    p.StartDate,
+                    p.EstimatedCompletionDate,
+                    p.CreatedAt,
+                    p.Status.Name,
+                    p.ResponsibleUser.Name,
+                    p.Tasks.Select(t => new GetTasksDto(
+                        t.Id,
+                        t.Title,
+                        t.Description,
+                        t.CreatedAt,
+                        t.DueDate,
+                        t.Status.Name,
+                        t.AssignedUser.Name,
+                        t.Project.Name,
+                        t.Priority.Name
+                    )).ToList()
+                ))
+                .ToListAsync();
         }
         public async Task<GetProjectsDto?> GetProjectByIdAsync(int id)
         {
@@ -64,7 +77,18 @@ namespace WebAPI.Services
                      p.EstimatedCompletionDate,
                      p.CreatedAt,
                      p.Status.Name,
-                     p.ResponsibleUser.Name
+                     p.ResponsibleUser.Name,
+                     p.Tasks.Select(t => new GetTasksDto(
+                        t.Id,
+                        t.Title,
+                        t.Description,
+                        t.CreatedAt,
+                        t.DueDate,
+                        t.Status.Name,
+                        t.AssignedUser.Name,
+                        t.Project.Name,
+                        t.Priority.Name
+                    )).ToList()
                      )).FirstOrDefaultAsync();
         }
 
