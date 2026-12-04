@@ -29,9 +29,11 @@ namespace GestionTP.Services
             return response;
         }
 
-        public Task<bool> UpdateUser(int id, UpdateUserDto model)
+        public async Task<bool> UpdateUser(int id, UpdateUserDto model)
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.PutAsJsonAsync($"/api/User/UpdateUser/{id}", model);
+
+            return response.IsSuccessStatusCode;
         }
 
         public async Task<bool> DisableUser(int id)
