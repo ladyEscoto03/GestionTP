@@ -1,4 +1,5 @@
 ﻿using GestionTP.DTOs;
+using GestionTP.Models;
 
 namespace GestionTP.Services
 {
@@ -11,9 +12,11 @@ namespace GestionTP.Services
             _httpClient = httpClient;
         }
 
-        public Task<CreatedProjectDto> CreateProjectAsync(CreatedProjectDto dto)
+        public async Task<bool> CreateProjectAsync(CreatedProjectDto dto)
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.PostAsJsonAsync("/api/Project", dto);
+
+            return response.IsSuccessStatusCode;
         }
 
         public Task<bool> DisableProjectAsync(int id)
