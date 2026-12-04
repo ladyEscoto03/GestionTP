@@ -6,7 +6,7 @@ namespace WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ManagementController(IManagement _managementService, WebAPIContext _context) : ControllerBase
+    public class ManagementController(IManagementService _managementService, WebAPIContext _context) : ControllerBase
     {
         [HttpGet("managementUsers")]
         public async Task<IActionResult> GetUsersManagement()

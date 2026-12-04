@@ -3,7 +3,7 @@ using WebAPI.DTOs;
 
 namespace WebAPI.Services
 {
-    public class ManagementService : IManagement
+    public class ManagementService : IManagementService
     {
         private readonly WebAPIContext _context;
 
