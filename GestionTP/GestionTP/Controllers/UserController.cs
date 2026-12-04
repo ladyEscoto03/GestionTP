@@ -1,4 +1,5 @@
-﻿using GestionTP.Models;
+﻿using GestionTP.DTOs;
+using GestionTP.Models;
 using GestionTP.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -28,8 +29,25 @@ namespace GestionTP.Controllers
             }).ToList();
 
             return View(model);
+        }
 
-         
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateUserDto model)
+        {
+            var result = await _userService.CreateUser(model);
+
+            if (result)
+            {
+                return RedirectToAction("Index");
+            }
+            return View(model);
         }
 
     }
