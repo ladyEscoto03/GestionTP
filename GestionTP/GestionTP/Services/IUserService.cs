@@ -12,5 +12,7 @@ namespace GestionTP.Services
         Task<bool> CreateUser(CreateUserDto model);
 
         Task<bool> UpdateUser(int id, UpdateUserDto model);
+
+        Task<bool> DisableUser(int id);
     }
 }

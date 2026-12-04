@@ -50,5 +50,37 @@ namespace GestionTP.Controllers
             return View(model);
         }
 
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> DeleteAsync(int id)
+        {
+            var user = await _userService.GetUser(id);
+
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            return View(user);
+   
+        }
+
+
+        // POST: HomeController1/Delete/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Delete(int id, IFormCollection collection)
+        {
+            var result = await _userService.DisableUser(id);
+            if (result)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View();
+        }
+
     }
 }

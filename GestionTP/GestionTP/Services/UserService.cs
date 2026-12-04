@@ -15,21 +15,16 @@ namespace GestionTP.Services
 
         public async Task<bool> CreateUser(CreateUserDto user)
         {
-            var response = await _httpClient
-                .PostAsJsonAsync("/api/User/PostUser", user);
+            var response = await _httpClient.PostAsJsonAsync("/api/User/PostUser", user);
 
             return response.IsSuccessStatusCode;
         }
 
-        public Task<GetUserDto> GetUser(int id)
-        {
-            throw new NotImplementedException();
-        }
+       
 
         public async Task<List<GetUsersDto>> GetUsers()
         {
-            var response = await _httpClient
-        .GetFromJsonAsync<List<GetUsersDto>>("/api/User/GetUsers");
+            var response = await _httpClient.GetFromJsonAsync<List<GetUsersDto>>("/api/User/GetUsers");
 
             return response;
         }
@@ -37,6 +32,19 @@ namespace GestionTP.Services
         public Task<bool> UpdateUser(int id, UpdateUserDto model)
         {
             throw new NotImplementedException();
+        }
+
+        public async Task<bool> DisableUser(int id)
+        {
+            var response = await _httpClient.DeleteAsync($"/api/User/DeleteUser/{id}");
+
+            return response.IsSuccessStatusCode;
+        }
+
+        public async Task<GetUserDto> GetUser(int id)
+        {
+            var response = await _httpClient.GetAsync($"/api/User/GetUser/{id}");
+            return await response.Content.ReadFromJsonAsync<GetUserDto>();
         }
     }
 }
