@@ -29,7 +29,7 @@ namespace GestionTP.Services
         public async Task<List<GetProjectsDto>> GetProjectsAsync()
         {
             var response = await _httpClient
-            .GetFromJsonAsync<List<GetProjectsDto>>("api/Projects");
+            .GetFromJsonAsync<List<GetProjectsDto>>("api/Project");
 
             return response ?? new List<GetProjectsDto>();
         }
