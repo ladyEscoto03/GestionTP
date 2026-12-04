@@ -1,5 +1,5 @@
 ﻿using System.Net.NetworkInformation;
-
+using Task = GestionTP.Models.Task;
 namespace GestionTP.Models
 {
     public class Project
@@ -21,6 +21,7 @@ namespace GestionTP.Models
 
         public string ResponsibleUserName { get; set; }
 
+        public List<Task>TasksList= new List<Task>();
 
     }
 }
