@@ -4,7 +4,7 @@ using WebAPI.Services;
 
 namespace WebAPI.Controllers
 {
-    [Route("api/[controller]/[action]")]
+    [Route("api/[controller]")]
     [ApiController]
     public class ManagementController(IManagementService _managementService, WebAPIContext _context) : ControllerBase
     {

@@ -12,17 +12,17 @@ namespace GestionTP.Services
         }
         public async Task<List<PriorityManagementDto>> GetPrioritiesManagementAsync()
         {
-            return await _httpClient.GetFromJsonAsync<List<PriorityManagementDto>>("api/management/managementPriority") ?? new List<PriorityManagementDto>();
+            return await _httpClient.GetFromJsonAsync<List<PriorityManagementDto>>("api/Management/managementPriority") ?? new List<PriorityManagementDto>();
         }
 
         public async Task<List<StatusManagementDto>> GetStatusesManagementAsync()
         {
-            return await _httpClient.GetFromJsonAsync<List<StatusManagementDto>>("api/management/managementStatuses") ?? new List<StatusManagementDto>();
+            return await _httpClient.GetFromJsonAsync<List<StatusManagementDto>>("api/Management/managementStatuses") ?? new List<StatusManagementDto>();
         }
 
         public async Task<List<UserManagementDto>> GetUsersManagementAsync()
         {
-            return await _httpClient.GetFromJsonAsync<List<UserManagementDto>>("api/management/managementUsers") ?? new List<UserManagementDto>();
+            return await _httpClient.GetFromJsonAsync<List<UserManagementDto>>("api/Management/managementUsers") ?? new List<UserManagementDto>();
         }
 
     }
