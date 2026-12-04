@@ -11,28 +11,30 @@ namespace GestionTP.Services
             _httpClient = httpClient;
         }
 
-
-        Task<CreatedProjectDto> IProjectService.CreateProjectAsync(CreatedProjectDto dto)
+        public Task<CreatedProjectDto> CreateProjectAsync(CreatedProjectDto dto)
         {
             throw new NotImplementedException();
         }
 
-        Task<bool> IProjectService.DisableProjectAsync(int id)
+        public Task<bool> DisableProjectAsync(int id)
         {
             throw new NotImplementedException();
         }
 
-        Task<GetProjectsDto?> IProjectService.GetProjectByIdAsync(int id)
+        public Task<GetProjectsDto?> GetProjectByIdAsync(int id)
         {
             throw new NotImplementedException();
         }
 
-        Task<List<GetProjectsDto>> IProjectService.GetProjectsAsync()
+        public async Task<List<GetProjectsDto>> GetProjectsAsync()
         {
-            throw new NotImplementedException();
+            var response = await _httpClient
+            .GetFromJsonAsync<List<GetProjectsDto>>("api/Projects");
+
+            return response ?? new List<GetProjectsDto>();
         }
 
-        Task<bool> IProjectService.UpdateProjectAsync(int id, UpdateProjectDto dto)
+        public Task<bool> UpdateProjectAsync(int id, UpdateProjectDto dto)
         {
             throw new NotImplementedException();
         }
