@@ -61,7 +61,15 @@ namespace GestionTP.Controllers
                 return NotFound();
             }
 
-            return View(user);
+            var model = new UpdateUserDto(
+                user.Name,
+                user.Email,
+                user.Enabled,
+                user.Role,
+                user.Id
+            );
+
+            return View(model);
         }
 
         [HttpPost]
