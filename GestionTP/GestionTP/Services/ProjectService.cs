@@ -4,6 +4,14 @@ namespace GestionTP.Services
 {
     public class ProjectService : IProjectService
     {
+        private readonly HttpClient _httpClient;
+
+        public ProjectService(HttpClient httpClient)
+        {
+            _httpClient = httpClient;
+        }
+
+
         Task<CreatedProjectDto> IProjectService.CreateProjectAsync(CreatedProjectDto dto)
         {
             throw new NotImplementedException();
