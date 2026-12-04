@@ -64,7 +64,6 @@ namespace GestionTP.Controllers
             var model = new UpdateUserDto(
                 user.Name,
                 user.Email,
-                user.Enabled,
                 user.Role,
                 user.Id
             );

@@ -69,9 +69,16 @@ namespace WebAPI.Services
 
             user.Name = dto.Name;
             user.Email = dto.Email;
-            user.Enabled = dto.Enabled;
-            user.Role.Name = dto.Role;
-        
+   
+
+
+
+
+            var role = await _context.Roles.Where(r => r.Name == dto.Role).FirstOrDefaultAsync();
+
+
+            user.Role = role;
+
 
             await _context.SaveChangesAsync();
 

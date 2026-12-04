@@ -31,7 +31,7 @@ namespace GestionTP.Services
 
         public async Task<bool> UpdateUser(int id, UpdateUserDto model)
         {
-            var response = await _httpClient.PutAsJsonAsync($"/api/User/UpdateUser/{id}", model);
+            var response = await _httpClient.PutAsJsonAsync($"/api/User/PutUser/{id}", model);
 
             return response.IsSuccessStatusCode;
         }
