@@ -20,6 +20,12 @@ builder.Services.AddHttpClient<IProjectService, ProjectService>(client =>
         builder.Configuration["ApiSettings:BaseUrl"]!
     );
 });
+builder.Services.AddHttpClient<IManagementService, ManagementService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!
+    );
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
