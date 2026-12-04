@@ -9,10 +9,12 @@ namespace GestionTP.Controllers
     public class ProjectController : Controller
     {
         private readonly IProjectService _projectService;
+        private readonly IManagementService _managementService;
 
-        public ProjectController(IProjectService projectService)
+        public ProjectController(IProjectService projectService, IManagementService managementService)
         {
             _projectService = projectService;
+            _managementService = managementService;
         }
 
         // GET: ProjectController
