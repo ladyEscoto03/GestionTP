@@ -22,6 +22,7 @@ namespace GestionTP.Controllers
                 Id = u.Id,
                 Name = u.Name,
                 Email = u.Email,
+                Role=u.Role,
                 CreatedAt = u.CreatedAt,
                 Enabled = u.Enabled
             }).ToList();

@@ -13,12 +13,18 @@
     <thead>
         <tr>
             <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.Name)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Email)
             </th>
-          
+            <th>
+                @Html.DisplayNameFor(model => model.Role)
+            </th>
+
            
             <th>
                 @Html.DisplayNameFor(model => model.CreatedAt)
@@ -32,12 +38,19 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Id)
+                </td>
             <td>
                 @Html.DisplayFor(model => item.Name)
             </td>
             <td>
                 @Html.DisplayFor(model => item.Email)
             </td>
+
+                <td>
+                    @Html.DisplayFor(model => item.Role)
+                </td>
           
             <td>
                 @Html.DisplayFor(model => item.CreatedAt)
