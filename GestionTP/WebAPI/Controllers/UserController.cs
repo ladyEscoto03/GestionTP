@@ -22,7 +22,7 @@ public class UserController(IUserService _userService, WebAPIContext _context) :
 
     // GET: api/User/5
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<GetUsersDto>> GetUser( int id)
+    public async Task<ActionResult<GetUserDto>> GetUser( int id)
     {
         var user = await _userService.GetUserByIdAsync(id);
 

@@ -9,7 +9,7 @@ namespace WebAPI.Services
 
         Task<List<GetUsersDto>> GetUsersAsync();
 
-        Task<GetUsersDto?> GetUserByIdAsync(int id);
+        Task<GetUserDto?> GetUserByIdAsync(int id);
 
         Task<bool> UpdateUserAsync(int id, UpdateUserDto dto);
 
