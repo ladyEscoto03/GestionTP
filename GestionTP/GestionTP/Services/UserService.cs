@@ -13,9 +13,10 @@ namespace GestionTP.Services
         }
 
 
-        public async Task<bool> CreateUser(CreateUserDto model)
+        public async Task<bool> CreateUser(CreateUserDto user)
         {
-            var response = await _httpClient.PostAsJsonAsync("/api/User/CreateUser", model);
+            var response = await _httpClient
+                .PostAsJsonAsync("/api/User/PostUser", user);
 
             return response.IsSuccessStatusCode;
         }
