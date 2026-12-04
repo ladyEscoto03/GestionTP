@@ -10,19 +10,20 @@ namespace GestionTP.Services
         {
             _httpClient = httpClient;
         }
-        public Task<List<PriorityManagementDto>> GetPrioritiesManagementAsync()
+        public async Task<List<PriorityManagementDto>> GetPrioritiesManagementAsync()
         {
-            throw new NotImplementedException();
+            return await _httpClient.GetFromJsonAsync<List<PriorityManagementDto>>("api/management/managementPriority") ?? new List<PriorityManagementDto>();
         }
 
-        public Task<List<StatusManagementDto>> GetStatusesManagementAsync()
+        public async Task<List<StatusManagementDto>> GetStatusesManagementAsync()
         {
-            throw new NotImplementedException();
+            return await _httpClient.GetFromJsonAsync<List<StatusManagementDto>>("api/management/managementStatuses") ?? new List<StatusManagementDto>();
         }
 
-        public Task<List<UserManagementDto>> GetUsersManagementAsync()
+        public async Task<List<UserManagementDto>> GetUsersManagementAsync()
         {
-            throw new NotImplementedException();
+            return await _httpClient.GetFromJsonAsync<List<UserManagementDto>>("api/management/managementUsers") ?? new List<UserManagementDto>();
         }
+
     }
 }
