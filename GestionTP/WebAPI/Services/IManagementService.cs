@@ -2,7 +2,7 @@
 
 namespace WebAPI.Services
 {
-    public interface IManagement
+    public interface IManagementService
     {
         Task<List<UserManagementDto>> GetUsersManagementDtoAsync();
         Task<List<StatusManagementDto>> GetStatusesManagementDtoAsync();
