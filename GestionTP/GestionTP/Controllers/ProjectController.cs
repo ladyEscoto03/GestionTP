@@ -43,8 +43,15 @@ namespace GestionTP.Controllers
         }
 
         // GET: ProjectController/Create
-        public ActionResult Create()
+        public async Task<ActionResult> CreateAsync()
         {
+            var users = await _managementService.GetUsersManagementAsync();
+            var statuses = await _managementService.GetStatusesManagementAsync();
+            var priorities = await _managementService.GetPrioritiesManagementAsync();
+            ViewBag.Users = users;
+            ViewBag.Statuses = statuses;
+            ViewBag.Priorities = priorities;
+
             return View();
         }
 
