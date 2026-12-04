@@ -1,22 +1,51 @@
-﻿using WebAPI.DTOs;
+﻿using Microsoft.EntityFrameworkCore;
+using WebAPI.DTOs;
 
 namespace WebAPI.Services
 {
     public class ManagementService : IManagement
     {
-        public Task<PriorityManagementDto> GetPriorityManagementDtoAsync(int id)
+        private readonly WebAPIContext _context;
+
+        public ManagementService(WebAPIContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
+        }
+        public async Task<List<PriorityManagementDto>> GetPrioritiesManagementDtoAsync()
+        {
+            var priorities = await _context.Priorities
+                .Select(priority => new PriorityManagementDto(
+                    priority.Id,
+                    priority.Name
+                ))
+                .ToListAsync();
+
+            return priorities;
         }
 
-        public Task<StatusManagementDto> GetStatusManagementDtoAsync(int id)
+        public async Task<List<StatusManagementDto>> GetStatusesManagementDtoAsync()
         {
-            throw new NotImplementedException();
+            var statuses = await _context.Statuses
+                .Select(status => new StatusManagementDto(
+                    status.Id,
+                    status.Name
+                ))
+                .ToListAsync();
+
+            return statuses;
         }
 
-        public Task<UserManagementDto> GetUserManagementDtoAsync(int id)
+        public async Task<List<UserManagementDto>> GetUsersManagementDtoAsync()
         {
-            throw new NotImplementedException();
+            var users = await _context.Users
+                .Select(user => new UserManagementDto(
+                    user.Id,
+                    user.Name,
+                    user.Email
+                ))
+                .ToListAsync();
+
+            return users;
         }
     }
 }

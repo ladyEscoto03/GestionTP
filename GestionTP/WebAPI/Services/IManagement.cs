@@ -4,8 +4,8 @@ namespace WebAPI.Services
 {
     public interface IManagement
     {
-        Task<UserManagementDto> GetUserManagementDtoAsync(int id);
-        Task<StatusManagementDto> GetStatusManagementDtoAsync(int id);
-        Task<PriorityManagementDto> GetPriorityManagementDtoAsync(int id);
+        Task<List<UserManagementDto>> GetUsersManagementDtoAsync();
+        Task<List<StatusManagementDto>> GetStatusesManagementDtoAsync();
+        Task<List<PriorityManagementDto>> GetPrioritiesManagementDtoAsync();
     }
 }
