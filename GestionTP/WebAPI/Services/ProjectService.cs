@@ -24,9 +24,9 @@ namespace WebAPI.Services
             project.StartDate= dto.StartDate;
             project.EstimatedCompletionDate= dto.EstimatedCompletionDate;
 
-            var Status = await _context.Statuses.FindAsync(dto.StatusId);
+            var status = await _context.Statuses.FirstOrDefaultAsync(e => e.Name == "Pendiente");
 
-            project.Status = Status;
+            project.Status = status;
 
             var ResponsibleUser = await _context.Users.FindAsync(dto.ResponsibleUserId);
 

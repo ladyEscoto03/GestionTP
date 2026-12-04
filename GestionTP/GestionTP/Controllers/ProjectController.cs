@@ -30,6 +30,7 @@ namespace GestionTP.Controllers
                 StartDate= p.StartDate,
                 EstimatedCompletionDate= p.EstimatedCompletionDate,
                 CreatedAt= p.CreatedAt,
+                Status= p.Status,
                 ResponsibleUserName= p.ResponsibleUserName,
             }).ToList();
          

@@ -30,6 +30,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.CreatedAt)
             </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
  
             <th>
                 @Html.DisplayNameFor(model => model.ResponsibleUserName)
@@ -58,6 +61,9 @@
             <td>
                 @Html.DisplayFor(model => item.CreatedAt)
             </td>
+                <td>
+                    @Html.DisplayFor(model => item.Status)
+                </td>
         
             <td>
                 @Html.DisplayFor(model => item.ResponsibleUserName)
