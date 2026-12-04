@@ -70,6 +70,8 @@ namespace WebAPI.Services
             user.Name = dto.Name;
             user.Email = dto.Email;
             user.Enabled = dto.Enabled;
+            user.Role.Name = dto.Role;
+        
 
             await _context.SaveChangesAsync();
 

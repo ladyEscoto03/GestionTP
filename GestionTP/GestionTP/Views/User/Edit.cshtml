@@ -1,4 +1,4 @@
-@model GestionTP.Models.User
+@model GestionTP.DTOs.UpdateUserDto
 
 @{
     ViewData["Title"] = "Edit";
@@ -23,26 +23,20 @@
                 <input asp-for="Email" class="form-control" />
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
+        
             <div class="form-group">
-                <label asp-for="Role" class="control-label"></label>
-                <input asp-for="Role" class="form-control" />
+                <label asp-for="Role" class="control-label">Rol</label>
+
+                <select asp-for="Role" class="form-control">
+                    <option value="Administrador">Administrador</option>
+                    <option value="Cliente">Cliente</option>
+                    <option value="Tecnico">Técnico</option>
+                </select>
+
                 <span asp-validation-for="Role" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Password" class="control-label"></label>
-                <input asp-for="Password" class="form-control" />
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CreatedAt" class="control-label"></label>
-                <input asp-for="CreatedAt" class="form-control" />
-                <span asp-validation-for="CreatedAt" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Enabled" class="control-label"></label>
-                <input asp-for="Enabled" class="form-check-input" />
-                <span asp-validation-for="Enabled" class="text-danger"></span>
-            </div>
+
+          
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>

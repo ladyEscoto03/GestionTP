@@ -7,7 +7,6 @@
     public record GetUserDto( int Id ,string Name, string Email,  DateTime CreatedAt, bool Enabled);
 
 
-    public record UpdateUserDto(string Name, string Email, bool Enabled);
+    public record UpdateUserDto(string Name, string Email, bool Enabled, string Role);
 
-    public record UpdateUserDtoAdmin(string Name, string Email, bool Enabled, string Role);
 }
