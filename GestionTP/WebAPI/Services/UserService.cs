@@ -39,6 +39,7 @@ namespace WebAPI.Services
                 u.Id,
                 u.Name,
                 u.Email,
+                u.Role.Name,
                 u.CreatedDate,
                 u.Enabled
                 )).ToListAsync();
@@ -51,6 +52,7 @@ namespace WebAPI.Services
                     u.Id,
                     u.Name,
                     u.Email,
+                    u.Role.Name,
                     u.CreatedDate,
                     u.Enabled
                 ))
