@@ -1,14 +1,36 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using GestionTP.Models;
+using GestionTP.Services;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GestionTP.Controllers
 {
     public class ProjectController : Controller
     {
-        // GET: ProjectController
-        public ActionResult Index()
+        private readonly IProjectService _projectService;
+
+        public ProjectController(IProjectService projectService)
         {
-            return View();
+            _projectService = projectService;
+        }
+
+        // GET: ProjectController
+        public async Task<IActionResult> Index()
+        {
+            var project = await _projectService.GetProjectsAsync();
+
+            var model = project.Select(p => new Project
+            {
+                Id= p.Id,
+                Name= p.Name,
+                Description= p.Description,
+                StartDate= p.StartDate,
+                EstimatedCompletionDate= p.EstimatedCompletionDate,
+                CreatedAt= p.CreatedAt,
+                ResponsibleUserName= p.ResponsibleUserName,
+            }).ToList();
+         
+            return View(model);
         }
 
         // GET: ProjectController/Details/5

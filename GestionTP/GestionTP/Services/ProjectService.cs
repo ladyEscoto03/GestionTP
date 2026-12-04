@@ -31,7 +31,7 @@ namespace GestionTP.Services
             var response = await _httpClient
             .GetFromJsonAsync<List<GetProjectsDto>>("api/Project");
 
-            return response ?? new List<GetProjectsDto>();
+            return response;
         }
 
         public Task<bool> UpdateProjectAsync(int id, UpdateProjectDto dto)
