@@ -121,9 +121,16 @@ namespace GestionTP.Controllers
         }
 
         // GET: ProjectController/Delete/5
-        public ActionResult Delete(int id)
+        public async Task<ActionResult> Delete(int id)
         {
-            return View();
+            var project = await _projectService.GetProjectByIdAsync(id);
+
+            if (project == null)
+            {
+                return NotFound();
+            }
+
+            return View(project);
         }
 
         // POST: ProjectController/Delete/5
