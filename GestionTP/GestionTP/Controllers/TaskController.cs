@@ -1,10 +1,25 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using GestionTP.Services;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GestionTP.Controllers
 {
     public class TaskController : Controller
     {
+
+
+
+
+        private readonly ITaskService _taskService;
+        private readonly IManagementService _managementService;
+
+        public TaskController(ITaskService taskService, IManagementService managementService)
+        {
+            _taskService = taskService;
+            _managementService = managementService;
+        }
+
+
         // GET: TaskController
         public ActionResult Index()
         {
