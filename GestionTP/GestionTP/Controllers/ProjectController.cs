@@ -70,9 +70,16 @@ namespace GestionTP.Controllers
         }
 
         // GET: ProjectController/Edit/5
-        public ActionResult Edit(int id)
+        public async Task<IActionResult> Edit(int id)
         {
-            return View();
+            var project = await _projectService.GetProjectByIdAsync(id);
+
+            if (project == null)
+            {
+                return NotFound();
+            }
+
+            return View(project);
         }
 
         // POST: ProjectController/Edit/5
