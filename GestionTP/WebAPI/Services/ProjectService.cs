@@ -64,7 +64,11 @@ namespace WebAPI.Services
                         t.Status.Name,
                         t.AssignedUser.Name,
                         t.Project.Name,
-                        t.Priority.Name
+                        t.Priority.Name,
+                           t.AssignedUserId,
+               t.ProjectId,
+               t.PriorityId,
+               t.StatusId
                     )).ToList()
                 ))
                 .ToListAsync();
@@ -91,7 +95,11 @@ namespace WebAPI.Services
                         t.Status.Name,
                         t.AssignedUser.Name,
                         t.Project.Name,
-                        t.Priority.Name
+                        t.Priority.Name,
+                           t.AssignedUserId,
+               t.ProjectId,
+               t.PriorityId,
+               t.StatusId
                     )).ToList()
                      )).FirstOrDefaultAsync();
         }

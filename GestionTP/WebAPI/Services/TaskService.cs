@@ -56,7 +56,11 @@ namespace WebAPI.Services
                 t.Status.Name,
                 t.AssignedUser.Name,
                 t.Project.Name,
-                t.Priority.Name
+                t.Priority.Name,
+                t.AssignedUserId,
+               t.ProjectId,
+               t.PriorityId,
+               t.StatusId
                 )).ToListAsync();
         }
         public async Task<GetTasksDto?> GetTaskByIdAsync(int id)
@@ -70,7 +74,11 @@ namespace WebAPI.Services
               t.Status.Name,
               t.AssignedUser.Name,
               t.Project.Name,
-              t.Priority.Name
+              t.Priority.Name,
+                 t.AssignedUserId,
+               t.ProjectId,
+               t.PriorityId,
+               t.StatusId
               )).FirstOrDefaultAsync();
            
         }
@@ -131,7 +139,11 @@ namespace WebAPI.Services
                t.Status.Name,
                t.AssignedUser.Name,
                t.Project.Name,
-               t.Priority.Name
+               t.Priority.Name,
+               t.AssignedUserId,
+               t.ProjectId,
+               t.PriorityId,
+               t.StatusId
                )).ToListAsync();
         }
     }
