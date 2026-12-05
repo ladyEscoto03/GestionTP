@@ -9,16 +9,15 @@ namespace GestionTP.Controllers
     public class TaskController : Controller
     {
 
-
-
-
         private readonly ITaskService _taskService;
         private readonly IManagementService _managementService;
+        private readonly IProjectService _projectService;
 
-        public TaskController(ITaskService taskService, IManagementService managementService)
+        public TaskController(ITaskService taskService, IManagementService managementService,IProjectService projectService)
         {
             _taskService = taskService;
             _managementService = managementService;
+            _projectService = projectService;
         }
 
 
@@ -49,9 +48,18 @@ namespace GestionTP.Controllers
         }
 
         // GET: TaskController/Create
-        public ActionResult Create()
+        public async Task<ActionResult> CreateAsync(int projectId)
         {
-            return View();
+            var users = await _managementService.GetUsersManagementAsync();
+            var statuses = await _managementService.GetStatusesManagementAsync();
+            var priorities = await _managementService.GetPrioritiesManagementAsync();
+            ViewBag.Users = users;
+            ViewBag.Statuses = statuses;
+            ViewBag.Priorities = priorities;
+
+            var project= await _projectService.GetProjectByIdAsync(projectId);
+
+            return View(project);
         }
 
         // POST: TaskController/Create

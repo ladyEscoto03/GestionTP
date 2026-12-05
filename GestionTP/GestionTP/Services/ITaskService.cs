@@ -4,7 +4,7 @@ namespace GestionTP.Services
 {
     public interface ITaskService
     {
-        Task<CreateTask> CreateTaskAsync(CreateTask dto);
+        Task<bool> CreateTaskAsync(CreateTask dto);
 
         Task<List<GetTasksDto>> GetTasksAsync();
 

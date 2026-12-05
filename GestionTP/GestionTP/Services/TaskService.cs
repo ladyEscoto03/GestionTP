@@ -11,9 +11,11 @@ namespace GestionTP.Services
             _httpClient = httpClient;
         }
 
-        public Task<CreateTask> CreateTaskAsync(CreateTask dto)
+        public async Task<bool> CreateTaskAsync(CreateTask dto)
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.PostAsJsonAsync("/api/Task", dto);
+
+            return response.IsSuccessStatusCode;
         }
 
         public Task<bool> DeleteTaskAsync(int? id)
