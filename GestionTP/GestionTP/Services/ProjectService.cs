@@ -24,9 +24,10 @@ namespace GestionTP.Services
             throw new NotImplementedException();
         }
 
-        public Task<GetProjectsDto?> GetProjectByIdAsync(int id)
+        public async Task<GetProjectsDto?> GetProjectByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.GetAsync($"/api/Project/{id}");
+            return await response.Content.ReadFromJsonAsync<GetProjectsDto>();
         }
 
         public async Task<List<GetProjectsDto>> GetProjectsAsync()

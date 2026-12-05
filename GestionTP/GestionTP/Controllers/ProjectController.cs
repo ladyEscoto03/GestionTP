@@ -85,16 +85,21 @@ namespace GestionTP.Controllers
         // POST: ProjectController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public async Task<IActionResult> Edit(int id, UpdateProjectDto model)
         {
-            try
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var result = await _projectService.UpdateProjectAsync(id, model);
+
+            if (result)
             {
                 return RedirectToAction(nameof(Index));
             }
-            catch
-            {
-                return View();
-            }
+
+            return View(model);
         }
 
         // GET: ProjectController/Delete/5
