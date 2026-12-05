@@ -40,9 +40,11 @@ namespace GestionTP.Services
             throw new NotImplementedException();
         }
 
-        public Task<bool> UpdateTaskAsync(int id, UpdateTaskDto dto)
+        public async Task<bool> UpdateTaskAsync(int id, UpdateTaskDto dto)
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.PutAsJsonAsync($"api/Task/{id}", dto);
+
+            return response.IsSuccessStatusCode;
         }
     }
 }

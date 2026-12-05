@@ -83,24 +83,50 @@ namespace GestionTP.Controllers
         }
 
         // GET: TaskController/Edit/5
-        public ActionResult Edit(int id)
+        public async Task<IActionResult> Edit(int id)
         {
-            return View();
+            var task = await _taskService.GetTaskByIdAsync(id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+         
+            var model = new UpdateTaskDto(
+                task.Id,
+                task.Title,
+                task.Description,
+                task.DueDate,
+                task.StatusId,
+                task.AssignedUserId,
+                task.Priority
+                );
+
+            ViewBag.Users = await _managementService.GetUsersManagementAsync();
+            ViewBag.Statuses = await _managementService.GetStatusesManagementAsync();
+            ViewBag.Priorities = await _managementService.GetPrioritiesManagementAsync();
+
+            return View(model);
         }
 
         // POST: TaskController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public async Task<ActionResult> Edit(int id, UpdateTaskDto model)
         {
-            try
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var result = await _taskService.UpdateTaskAsync(id, model);
+
+            if (result)
             {
                 return RedirectToAction(nameof(Index));
             }
-            catch
-            {
-                return View();
-            }
+
+            return View(model);
         }
 
         // GET: TaskController/Delete/5
