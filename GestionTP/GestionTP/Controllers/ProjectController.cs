@@ -79,6 +79,14 @@ namespace GestionTP.Controllers
                 return NotFound();
             }
 
+
+
+            var users = await _managementService.GetUsersManagementAsync();
+            var statuses = await _managementService.GetStatusesManagementAsync();
+            ViewBag.Users = users;
+            ViewBag.Statuses = statuses;
+
+
             return View(project);
         }
 
