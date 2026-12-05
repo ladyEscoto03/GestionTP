@@ -1,4 +1,5 @@
-﻿using GestionTP.Models;
+﻿using GestionTP.DTOs;
+using GestionTP.Models;
 using GestionTP.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -65,16 +66,15 @@ namespace GestionTP.Controllers
         // POST: TaskController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<ActionResult> CreateAsync(CreateTask dto)
         {
-            try
+            var result = await _taskService.CreateTaskAsync(dto);
+
+            if (result)
             {
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Index");
             }
-            catch
-            {
-                return View();
-            }
+            return View(result);
         }
 
         // GET: TaskController/Edit/5
