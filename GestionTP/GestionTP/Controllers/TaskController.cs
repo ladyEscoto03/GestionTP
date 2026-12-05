@@ -1,6 +1,8 @@
-﻿using GestionTP.Services;
+﻿using GestionTP.Models;
+using GestionTP.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Task = GestionTP.Models.Task;
 
 namespace GestionTP.Controllers
 {
@@ -21,9 +23,23 @@ namespace GestionTP.Controllers
 
 
         // GET: TaskController
-        public ActionResult Index()
+        public async Task<ActionResult> Index()
         {
-            return View();
+            var tasks = await _taskService.GetTasksAsync();
+
+            var model = tasks.Select(p => new Task
+            {
+                Id = p.Id,
+                Title = p.Title,
+                Description = p.Description,
+                CreatedAt = p.CreatedAt,
+                DueDate = p.DueDate,
+                ProjectName=p.Project,
+                AssignedUserName=p.ResponsibleUserName,
+                PriorityName = p.Priority,
+                Status=p.Status,
+            }).ToList();
+            return View(model);
         }
 
         // GET: TaskController/Details/5
@@ -45,7 +61,7 @@ namespace GestionTP.Controllers
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(IndexAsync));
             }
             catch
             {
@@ -66,7 +82,7 @@ namespace GestionTP.Controllers
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(IndexAsync));
             }
             catch
             {
@@ -87,7 +103,7 @@ namespace GestionTP.Controllers
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(IndexAsync));
             }
             catch
             {

@@ -4,6 +4,13 @@ namespace GestionTP.Services
 {
     public class TaskService : ITaskService
     {
+        private readonly HttpClient _httpClient;
+
+        public TaskService(HttpClient httpClient)
+        {
+            _httpClient = httpClient;
+        }
+
         public Task<CreateTask> CreateTaskAsync(CreateTask dto)
         {
             throw new NotImplementedException();
@@ -19,9 +26,11 @@ namespace GestionTP.Services
             throw new NotImplementedException();
         }
 
-        public Task<List<GetTasksDto>> GetTasksAsync()
+        public async Task<List<GetTasksDto>> GetTasksAsync()
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.GetFromJsonAsync<List<GetTasksDto>>("api/Task");
+
+            return response;
         }
 
         public Task<List<GetTasksDto>> GetTasksByProjectIdAsync(int id)
