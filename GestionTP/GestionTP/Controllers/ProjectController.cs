@@ -129,16 +129,15 @@ namespace GestionTP.Controllers
         // POST: ProjectController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public async Task<ActionResult> DeleteAsync(int id, IFormCollection collection)
         {
-            try
+            var result = await _projectService.DisableProjectAsync(id);
+            if (result)
             {
                 return RedirectToAction(nameof(Index));
             }
-            catch
-            {
-                return View();
-            }
+
+            return View();
         }
     }
 }

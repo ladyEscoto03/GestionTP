@@ -19,9 +19,11 @@ namespace GestionTP.Services
             return response.IsSuccessStatusCode;
         }
 
-        public Task<bool> DisableProjectAsync(int id)
+        public async Task<bool> DisableProjectAsync(int id)
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.DeleteAsync($"/api/Project/{id}");
+
+            return response.IsSuccessStatusCode;
         }
 
         public async Task<GetProjectsDto?> GetProjectByIdAsync(int id)
