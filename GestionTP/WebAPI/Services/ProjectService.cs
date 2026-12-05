@@ -52,7 +52,9 @@ namespace WebAPI.Services
                     p.EstimatedCompletionDate,
                     p.CreatedAt,
                     p.Status.Name,
+                    p.StatusId,
                     p.ResponsibleUser.Name,
+                    p.ResponsibleUserId,
                     p.Tasks.Select(t => new GetTasksDto(
                         t.Id,
                         t.Title,
@@ -77,7 +79,9 @@ namespace WebAPI.Services
                      p.EstimatedCompletionDate,
                      p.CreatedAt,
                      p.Status.Name,
+                     p.StatusId,
                      p.ResponsibleUser.Name,
+                     p.ResponsibleUserId,
                      p.Tasks.Select(t => new GetTasksDto(
                         t.Id,
                         t.Title,

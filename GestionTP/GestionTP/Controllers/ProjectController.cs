@@ -79,7 +79,15 @@ namespace GestionTP.Controllers
                 return NotFound();
             }
 
-
+            var model = new UpdateProjectDto(
+                project.Id,
+                project.Name,
+                project.Description,
+                project.StartDate,
+                project.EstimatedCompletionDate,
+                project.StatusId,
+                project.ResponsibleUserId
+                );
 
             var users = await _managementService.GetUsersManagementAsync();
             var statuses = await _managementService.GetStatusesManagementAsync();
@@ -87,7 +95,9 @@ namespace GestionTP.Controllers
             ViewBag.Statuses = statuses;
 
 
-            return View(project);
+
+
+            return View(model);
         }
 
         // POST: ProjectController/Edit/5
