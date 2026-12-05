@@ -49,24 +49,29 @@ namespace GestionTP.Controllers
         }
 
         // GET: TaskController/Create
-        public async Task<ActionResult> CreateAsync(int projectId)
+        public async Task<IActionResult> Create(int id)
         {
-            var users = await _managementService.GetUsersManagementAsync();
-            var statuses = await _managementService.GetStatusesManagementAsync();
-            var priorities = await _managementService.GetPrioritiesManagementAsync();
-            ViewBag.Users = users;
-            ViewBag.Statuses = statuses;
-            ViewBag.Priorities = priorities;
+            ViewBag.Users = await _managementService.GetUsersManagementAsync();
+            ViewBag.Statuses = await _managementService.GetStatusesManagementAsync();
+            ViewBag.Priorities = await _managementService.GetPrioritiesManagementAsync();
 
-            var project= await _projectService.GetProjectByIdAsync(projectId);
+            var model = new CreateTask(
+                "",
+                "",
+                DateTime.Now,
+                id,
+                0,
+                0,
+                0
+            );
 
-            return View(project);
+            return View(model);
         }
 
         // POST: TaskController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> CreateAsync(CreateTask dto)
+        public async Task<ActionResult> Create(CreateTask dto)
         {
             var result = await _taskService.CreateTaskAsync(dto);
 
