@@ -147,5 +147,25 @@ namespace WebAPI.Services
             return true;
         }
 
+
+
+        public async Task<List<GetTasksDto>> GetTasksByProjectIdAsync(int id)
+        {
+            return await _context.Tasks.Where(t => t.ProjectId == id).Select(t => new GetTasksDto(
+               t.Id,
+               t.Title,
+               t.Description,
+               t.CreatedAt,
+               t.DueDate,
+               t.Status.Name,
+               t.AssignedUser.Name,
+               t.Project.Name,
+               t.Priority.Name,
+               t.AssignedUserId,
+               t.ProjectId,
+               t.PriorityId,
+               t.StatusId
+               )).ToListAsync();
+        }
     }
 }

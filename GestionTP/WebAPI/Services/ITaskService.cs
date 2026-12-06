@@ -8,7 +8,6 @@ namespace WebAPI.Services
 
         Task<List<GetTasksDto>> GetTasksAsync();
 
-        Task<List<GetTasksDto>> GetTasksByProjectIdAsync(int id);
         Task<GetTasksDto?> GetTaskByIdAsync(int id);
 
         Task<bool> UpdateTaskAsync(int id, UpdateTaskDto dto);

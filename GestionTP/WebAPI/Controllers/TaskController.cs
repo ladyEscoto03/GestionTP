@@ -35,23 +35,10 @@ public class TaskController(ITaskService _taskService, WebAPIContext _context) :
 
 
 
-    [HttpGet("project/{id:int}")]
-    public async Task<ActionResult<Task>> GetTasksByProjectId(int id)
-    {
-        var task = await _taskService.GetTasksByProjectIdAsync(id);
-
-        if (task == null)
-        {
-            return NotFound();
-        }
-
-        return Ok(task);
-    }
-
     // PUT: api/Task/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id:int}")]
-    public async Task<IActionResult> PutProject(int id, UpdateTaskDto dto)
+    public async Task<IActionResult> PutTask(int id, UpdateTaskDto dto)
     {
         var updated = await _taskService.UpdateTaskAsync(id, dto);
 
