@@ -40,6 +40,31 @@ namespace GestionTP.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+
+        [HttpPost]
+        public async Task<IActionResult> Register(RegisterDto dto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(dto);
+            }
+                
+
+            var result = await _authService.RegisterAsync(dto);
+
+            if (!result)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "No se pudo registrar el usuario. Comprueba si el correo ya existe."
+                );
+
+                return View(dto);
+            }
+            return RedirectToAction("Login");
+        }
+
+
         [HttpPost]
         public async Task<IActionResult> Logout()
         {
