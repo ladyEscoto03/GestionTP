@@ -12,7 +12,7 @@ namespace GestionTP.Services
         }
         public async Task<IndicatorsDashboardDto> GetDashboardIndicatorsAsync()
         {
-            var indicators = await _httpClient.GetFromJsonAsync<IndicatorsDashboardDto>( "api/Dashboard/indicators");
+            var indicators = await _httpClient.GetFromJsonAsync<IndicatorsDashboardDto>( "api/Dashboard");
             return indicators;
         }
     }

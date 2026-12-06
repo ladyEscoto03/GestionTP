@@ -1,0 +1,58 @@
+﻿@model GestionTP.DTOs.IndicatorsDashboardDto
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Dashboard</h2>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5>Total de proyectos</h5>
+                    <h2>@Model.TotalProjects</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5>Total de tareas</h5>
+                    <h2>@Model.TotalTasks</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-warning text-dark">
+                <div class="card-body">
+                    <h5>Tareas pendientes</h5>
+                    <h2>@Model.PendingTasks</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h5>Tareas en progreso</h5>
+                    <h2>@Model.InProgressTasks</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5>Tareas completadas</h5>
+                    <h2>@Model.CompletedTasks</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
