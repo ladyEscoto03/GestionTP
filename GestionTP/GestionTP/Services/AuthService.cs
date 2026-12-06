@@ -31,6 +31,12 @@ namespace GestionTP.Services
             return true;
 
         }
+        public async Task<bool> RegisterAsync(RegisterDto dto)
+        {
+            var response = await _httpClient.PostAsJsonAsync("api/auth/register",dto);
+
+            return response.IsSuccessStatusCode;
+        }
 
         public Task LogoutAsync()
         {

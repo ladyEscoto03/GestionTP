@@ -6,5 +6,6 @@ namespace GestionTP.Services
     {
         Task<bool> LoginAsync(LoginDto dto);
         Task LogoutAsync();
+        Task<bool> RegisterAsync(RegisterDto dto);
     }
 }
