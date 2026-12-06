@@ -38,7 +38,14 @@ builder.Services.AddHttpClient<IDashboardService, DashboardService>(client =>
         builder.Configuration["ApiSettings:BaseUrl"]!
     );
 });
+builder.Services.AddHttpClient<IAuthService, AuthService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!
+    );
+});
 
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
