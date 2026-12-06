@@ -13,6 +13,7 @@ builder.Services.AddScoped<ITaskService,TaskService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IManagementService, ManagementService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 // Add services to the container.
 
