@@ -99,7 +99,7 @@ namespace GestionTP.Controllers
                 task.DueDate,
                 task.StatusId,
                 task.AssignedUserId,
-                task.Priority
+                task.PriorityId
                 );
 
             ViewBag.Users = await _managementService.GetUsersManagementAsync();
@@ -116,6 +116,10 @@ namespace GestionTP.Controllers
         {
             if (!ModelState.IsValid)
             {
+                ViewBag.Users = await _managementService.GetUsersManagementAsync();
+                ViewBag.Statuses = await _managementService.GetStatusesManagementAsync();
+                ViewBag.Priorities = await _managementService.GetPrioritiesManagementAsync();
+
                 return View(model);
             }
 
@@ -125,6 +129,10 @@ namespace GestionTP.Controllers
             {
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewBag.Users = await _managementService.GetUsersManagementAsync();
+            ViewBag.Statuses = await _managementService.GetStatusesManagementAsync();
+            ViewBag.Priorities = await _managementService.GetPrioritiesManagementAsync();
 
             return View(model);
         }

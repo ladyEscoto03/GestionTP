@@ -65,22 +65,24 @@ namespace WebAPI.Services
         }
         public async Task<GetTasksDto?> GetTaskByIdAsync(int id)
         {
-            return await _context.Tasks.Where(t=>t.Id==id) .Select(t => new GetTasksDto(
-              t.Id,
-              t.Title,
-              t.Description,
-              t.CreatedAt,
-              t.DueDate,
-              t.Status.Name,
-              t.AssignedUser.Name,
-              t.Project.Name,
-              t.Priority.Name,
-                 t.AssignedUserId,
-               t.ProjectId,
-               t.PriorityId,
-               t.StatusId
-              )).FirstOrDefaultAsync();
-           
+            return await _context.Tasks
+                .Where(t => t.Id == id)
+                .Select(t => new GetTasksDto(
+                    t.Id,
+                    t.Title,
+                    t.Description,
+                    t.CreatedAt,
+                    t.DueDate,
+                    t.Status.Name,
+                    t.AssignedUser.Name,
+                    t.Project.Name,
+                    t.Priority.Name,
+                    t.ProjectId,
+                    t.AssignedUserId,
+                    t.StatusId,
+                    t.PriorityId
+                ))
+                .FirstOrDefaultAsync();
         }
 
         public async Task<bool> UpdateTaskAsync(int id, UpdateTaskDto dto)
@@ -102,7 +104,7 @@ namespace WebAPI.Services
             var status = await _context.Statuses.FindAsync(dto.StatusId);
             task.Status = status;
 
-            var user = await _context.Users.FindAsync(dto.ResponsibleUserId);
+            var user = await _context.Users.FindAsync(dto.AssignedUserId);
             task.AssignedUser = user;
 
             var priority = await _context.Priorities.FindAsync(dto.PriorityId);

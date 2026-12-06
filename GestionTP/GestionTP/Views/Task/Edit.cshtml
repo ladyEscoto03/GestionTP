@@ -10,7 +10,7 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Edit">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
             <div class="form-group">
@@ -31,9 +31,9 @@
             </div>
           
             <div class="form-group">
-                <label asp-for="ResponsibleUserId" class="control-label">Usuario responsable</label>
+                <label asp-for="AssignedUserId" class="control-label">Usuario responsable</label>
 
-                <select asp-for="ResponsibleUserId" class="form-select">
+                <select asp-for="AssignedUserId" class="form-select">
                     <option value="">Seleccione un usuario</option>
 
                     @foreach (var user in ViewBag.Users)
@@ -42,7 +42,7 @@
                     }
                 </select>
 
-                <span asp-validation-for="ResponsibleUserId" class="text-danger"></span>
+                <span asp-validation-for="AssignedUserId" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="StatusId" class="control-label">Estado de tarea</label>
