@@ -12,9 +12,10 @@ namespace GestionTP.Controllers
         {
            _dashboardService= dashboardService;
         }
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var tasks = await _dashboardService.GetDashboardIndicatorsAsync();
+            return View(tasks);
         }
     }
 }

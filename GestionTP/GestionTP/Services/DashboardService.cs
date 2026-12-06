@@ -10,9 +10,10 @@ namespace GestionTP.Services
         {
             _httpClient = httpClient;
         }
-        public Task<IndicatorsDashboardDto> GetDashboardIndicatorsAsync()
+        public async Task<IndicatorsDashboardDto> GetDashboardIndicatorsAsync()
         {
-            throw new NotImplementedException();
+            var indicators = await _httpClient.GetFromJsonAsync<IndicatorsDashboardDto>( "api/Dashboard/indicators");
+            return indicators;
         }
     }
 }
