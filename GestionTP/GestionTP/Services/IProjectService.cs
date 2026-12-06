@@ -10,5 +10,7 @@ namespace GestionTP.Services
         Task<bool> UpdateProjectAsync(int id, UpdateProjectDto dto);
 
         Task<bool> DisableProjectAsync(int id);
+
+        Task<List<GetTasksDto>> GetTasksByProjectIdAsync(int id);
     }
 }

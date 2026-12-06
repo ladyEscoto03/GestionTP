@@ -7,8 +7,6 @@ namespace GestionTP.Services
         Task<bool> CreateTaskAsync(CreateTask dto);
 
         Task<List<GetTasksDto>> GetTasksAsync();
-
-        Task<List<GetTasksDto>> GetTasksByProjectIdAsync(int id);
         Task<GetTasksDto?> GetTaskByIdAsync(int id);
 
         Task<bool> UpdateTaskAsync(int id, UpdateTaskDto dto);
