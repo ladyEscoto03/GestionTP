@@ -14,9 +14,22 @@ namespace WebAPI.Services
         {
             _context = context;
         }
-        public Task<LoginDto> LoginAsync(LoginDto dto)
+        public async Task<bool> LoginAsync(LoginDto dto)
         {
-            throw new NotImplementedException();
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+
+            if (user is null)
+            {
+                return false;
+            }
+
+            if (new PasswordHasher<User>().VerifyHashedPassword( user,user.Password,
+                dto.Password) == PasswordVerificationResult.Failed)
+            {
+                return false;
+            }
+
+            return true;
         }
 
         public async Task<bool> RegisterAsync(RegisterDto dto)

@@ -6,6 +6,6 @@ namespace WebAPI.Services
     public interface IAuthService
     {
         Task<bool> RegisterAsync(RegisterDto dto);
-        Task<LoginDto> LoginAsync(LoginDto dto);
+        Task<bool> LoginAsync(LoginDto dto);
     }
 }
