@@ -26,16 +26,14 @@ namespace WebAPI.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<ActionResult<RegisterDto>> Login(LoginDto dto)
+        public async Task<IActionResult> Login(LoginDto dto)
         {
-            var user = await authService.LoginAsync(dto);
+            var token = await authService.LoginAsync(dto);
 
-            if (user == null)
-            {
-                return BadRequest("Usuario y/o contraseña incorrectos");
-            }
+            if (token is null)
+                return Unauthorized("Correo y/o contraseña incorrecta");
 
-            return Ok(user);
+            return Ok(new { token });
         }
 
 

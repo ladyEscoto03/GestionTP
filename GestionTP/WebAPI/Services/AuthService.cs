@@ -9,12 +9,14 @@ namespace WebAPI.Services
     public class AuthService : IAuthService
     {
         private readonly WebAPIContext _context;
+        private readonly ITokenService _tokenService;
 
-        public AuthService(WebAPIContext context)
+        public AuthService(WebAPIContext context,ITokenService tokenService)
         {
             _context = context;
+            _tokenService = tokenService;
         }
-        public async Task<LoginDto> LoginAsync(LoginDto dto)
+        public async Task<string?> LoginAsync(LoginDto dto)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
 
@@ -29,7 +31,8 @@ namespace WebAPI.Services
                 return null;
             }
 
-            return dto;
+
+            return _tokenService.GenerateTokenAsync(user.Email, dto.Password);
         }
 
         public async Task<bool> RegisterAsync(RegisterDto dto)
