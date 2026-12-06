@@ -14,22 +14,22 @@ namespace WebAPI.Services
         {
             _context = context;
         }
-        public async Task<bool> LoginAsync(LoginDto dto)
+        public async Task<LoginDto> LoginAsync(LoginDto dto)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
 
-            if (user is null)
+            if (user ==null)
             {
-                return false;
+                return null;
             }
 
             if (new PasswordHasher<User>().VerifyHashedPassword( user,user.Password,
                 dto.Password) == PasswordVerificationResult.Failed)
             {
-                return false;
+                return null;
             }
 
-            return true;
+            return dto;
         }
 
         public async Task<bool> RegisterAsync(RegisterDto dto)

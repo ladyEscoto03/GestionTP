@@ -12,7 +12,7 @@ namespace WebAPI.Controllers
     public class AuthController (IAuthService authService) : ControllerBase
     {
 
-        [HttpPost("Register")]
+        [HttpPost("register")]
         public async Task<ActionResult<RegisterDto>> Register(RegisterDto dto)
         {
             var user = await authService.RegisterAsync(dto);
@@ -21,11 +21,22 @@ namespace WebAPI.Controllers
             {
                 return BadRequest("El correo ya está asociado a una cuenta");
             }
-              
-            
+               
             return Ok(user);
         }
 
+        [HttpPost("login")]
+        public async Task<ActionResult<RegisterDto>> Login(LoginDto dto)
+        {
+            var user = await authService.LoginAsync(dto);
+
+            if (user == null)
+            {
+                return BadRequest("Usuario y/o contraseña incorrectos");
+            }
+
+            return Ok(user);
+        }
 
 
     }
