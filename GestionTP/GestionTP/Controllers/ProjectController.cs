@@ -38,11 +38,16 @@ namespace GestionTP.Controllers
         }
 
         // GET: ProjectController/Details/5
-        public async Task<ActionResult> Details(int id)
+        public async Task<IActionResult> Details(int id)
         {
-            var tasks = await _projectService.GetTasksByProjectIdAsync(id);
+            var project = await _projectService.GetProjectByIdAsync(id);
 
-            return View(tasks);
+            if (project == null)
+            {
+                return NotFound();
+            }
+
+            return View(project);
         }
 
         // GET: ProjectController/Create
