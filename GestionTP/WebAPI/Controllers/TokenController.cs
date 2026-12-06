@@ -9,8 +9,14 @@ namespace WebAPI.Controllers
     public class TokenController(ITokenService _tokenService, WebAPIContext _context) : ControllerBase
     {
         [HttpGet]
-        public IActionResult Get (string email, string password)
+        public async Task<IActionResult> Get (string email, string password)
         {
+            if (email == "user@gmail.com" && password=="123") { 
+                var userToken =  _tokenService.GenerateTokenAsync(email, password);
+                return Ok(new { token = userToken });
+            }
+          
+
             return Unauthorized();//401
         }
     }
