@@ -13,14 +13,30 @@ namespace GestionTP.Services
             _httpContextAccessor = httpContextAccessor;
         }
 
-        public Task<bool> LoginAsync(LoginDto dto)
+        public async Task<bool> LoginAsync(LoginDto dto)
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.PostAsJsonAsync("api/Auth/login", dto);
+            if(!response.IsSuccessStatusCode)
+            {
+                return false;
+            }
+            var result = await response.Content.ReadFromJsonAsync<LoginResponseDto>();
+            if (result == null || string.IsNullOrEmpty(result.Token)) { 
+                return false;
+            }
+            _httpContextAccessor.HttpContext!.Session.SetString(
+               "AccessToken",
+               result.Token
+           );
+            return true;
+
         }
 
         public Task LogoutAsync()
         {
-            throw new NotImplementedException();
+            _httpContextAccessor.HttpContext!.Session.Remove("AccessToken");
+
+            return Task.CompletedTask;
         }
     }
 }
