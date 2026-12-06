@@ -36,7 +36,7 @@ public class ProjectController (IProjectService _projectService, WebAPIContext _
 
 
 
-    [HttpGet("project/{id:int}")]
+    [HttpGet("tasksByProjectId/{id:int}")]
     public async Task<ActionResult<Task>> GetTasksByProjectId(int id)
     {
         var task = await _projectService.GetTasksByProjectIdAsync(id);
