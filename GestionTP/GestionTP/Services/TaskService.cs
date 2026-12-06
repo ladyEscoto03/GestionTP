@@ -18,9 +18,11 @@ namespace GestionTP.Services
             return response.IsSuccessStatusCode;
         }
 
-        public Task<bool> DeleteTaskAsync(int? id)
+        public async Task<bool> DeleteTaskAsync(int? id)
         {
-            throw new NotImplementedException();
+            var response = await _httpClient.DeleteAsync($"/api/Task/{id}");
+
+            return response.IsSuccessStatusCode;
         }
 
         public async Task<GetTasksDto?> GetTaskByIdAsync(int id)
