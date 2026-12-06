@@ -7,5 +7,10 @@ namespace WebAPI.Controllers
     [ApiController]
     public class TokenController : ControllerBase
     {
+        [HttpGet]
+        public IActionResult Get (string email, string password)
+        {
+            return Unauthorized();//401
+        }
     }
 }
