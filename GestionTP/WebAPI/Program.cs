@@ -9,6 +9,7 @@ builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<ITaskService,TaskService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IManagementService, ManagementService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
 
 // Add services to the container.
 
