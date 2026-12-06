@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection.Metadata.Ecma335;
@@ -5,6 +6,7 @@ using WebAPI.DTOs;
 using WebAPI.Models;
 using WebAPI.Services;
 
+[Authorize]
 [Route("api/[controller]/[action]")]
 [ApiController]
 public class UserController(IUserService _userService, WebAPIContext _context) : ControllerBase

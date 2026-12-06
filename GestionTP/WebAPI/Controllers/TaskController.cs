@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.DTOs;
@@ -5,6 +6,8 @@ using WebAPI.Models;
 using WebAPI.Services;
 using Task = WebAPI.Models.Task;
 
+
+[Authorize]
 [Route("api/[controller]")]
 [ApiController]
 public class TaskController(ITaskService _taskService, WebAPIContext _context) : ControllerBase
