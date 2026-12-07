@@ -2,6 +2,6 @@
 {
     public interface ITokenService
     {
-        string GenerateTokenAsync(string email, string password);
+        string GenerateTokenAsync(string email, string role,int id,string name);
     }
 }

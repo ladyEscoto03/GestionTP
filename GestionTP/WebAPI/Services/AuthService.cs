@@ -32,7 +32,7 @@ namespace WebAPI.Services
             }
 
 
-            return _tokenService.GenerateTokenAsync(user.Email, user.Role.Name);
+            return _tokenService.GenerateTokenAsync(user.Email, user.Role.Name,user.Id,user.Name);
         }
 
         public async Task<bool> RegisterAsync(RegisterDto dto)

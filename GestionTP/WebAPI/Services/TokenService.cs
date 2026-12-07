@@ -2,6 +2,7 @@
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
 using System.Text;
+using WebAPI.Models;
 
 namespace WebAPI.Services
 {
@@ -15,7 +16,7 @@ namespace WebAPI.Services
 
 
 
-        public string GenerateTokenAsync(string email, string role)
+        public string GenerateTokenAsync(string email, string role,int id,string name)
         {
             var key = configuration["Jwt:Secret"]!;
 
@@ -30,7 +31,9 @@ namespace WebAPI.Services
             {
                 Subject = new System.Security.Claims.ClaimsIdentity([
                     new Claim(ClaimTypes.Email, email),
-                    new Claim(ClaimTypes.Role, role)
+                    new Claim(ClaimTypes.Role, role),
+                    new Claim(ClaimTypes.NameIdentifier,id.ToString()),
+                     new Claim(ClaimTypes.Name, name),
                 ]),
 
                 Expires = DateTime.UtcNow.AddMinutes(
