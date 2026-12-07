@@ -4,92 +4,140 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
+<div class="max-w-7xl mx-auto px-4 py-8">
 
+    <h1 class="text-3xl font-bold text-[#506F5C] mb-6">
+        Index
+    </h1>
 
+    @if (Context.Session.GetString("Role") == "Administrador" || Context.Session.GetString("Role") == "Tecnico")
+    {
+        <p class="mb-6">
+            <a asp-action="Create"
+               class="inline-block bg-[#506F5C] hover:bg-[#3F5949] text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-colors duration-200">
+                + Create New
+            </a>
+        </p>
+    }
 
-@if (Context.Session.GetString("Role") == "Administrador" || Context.Session.GetString("Role") == "Tecnico")
-{
-    <p>
-        <a asp-action="Create">Create New</a>
-    </p>
-}
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
 
+        <div class="overflow-x-auto">
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Id)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Description)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.StartDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.EstimatedCompletionDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CreatedAt)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Status)
-            </th>
- 
-            <th>
-                @Html.DisplayNameFor(model => model.ResponsibleUserName)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-                <td>
-                    @Html.DisplayFor(model => item.Id)
-                </td>
-            <td>
-                @Html.DisplayFor(model => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Description)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.StartDate)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.EstimatedCompletionDate)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.CreatedAt)
-            </td>
-                <td>
-                    @Html.DisplayFor(model => item.Status)
-                </td>
-        
-            <td>
-                @Html.DisplayFor(model => item.ResponsibleUserName)
-            </td>
-            <td>
+            <table class="w-full text-left border-collapse">
 
-                    @if (Context.Session.GetString("Role") == "Administrador" || Context.Session.GetString("Role") == "Tecnico")
+                <thead class="bg-[#506F5C] text-white">
+                    <tr>
+                        <th class="px-4 py-4 font-semibold whitespace-nowrap">
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+
+                        <th class="px-4 py-4 font-semibold whitespace-nowrap">
+                            @Html.DisplayNameFor(model => model.Name)
+                        </th>
+
+                        <th class="px-4 py-4 font-semibold whitespace-nowrap">
+                            @Html.DisplayNameFor(model => model.Description)
+                        </th>
+
+                        <th class="px-4 py-4 font-semibold whitespace-nowrap">
+                            @Html.DisplayNameFor(model => model.StartDate)
+                        </th>
+
+                        <th class="px-4 py-4 font-semibold whitespace-nowrap">
+                            @Html.DisplayNameFor(model => model.EstimatedCompletionDate)
+                        </th>
+
+                        <th class="px-4 py-4 font-semibold whitespace-nowrap">
+                            @Html.DisplayNameFor(model => model.CreatedAt)
+                        </th>
+
+                        <th class="px-4 py-4 font-semibold whitespace-nowrap">
+                            @Html.DisplayNameFor(model => model.Status)
+                        </th>
+
+                        <th class="px-4 py-4 font-semibold whitespace-nowrap">
+                            @Html.DisplayNameFor(model => model.ResponsibleUserName)
+                        </th>
+
+                        <th class="px-4 py-4 font-semibold whitespace-nowrap">
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
                     {
-<a asp-action="Create" asp-controller="Task" asp-route-id="@item.Id">Agregar tarea</a> 
-<a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
-                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                    }
+                        <tr class="border-b border-[#506F5C]/15 even:bg-[#F9ECE5]/60 hover:bg-[#F9ECE5] transition-colors duration-150">
 
-               
-              
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> 
-                
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+                            <td class="px-4 py-4 text-gray-700">
+                                @Html.DisplayFor(model => item.Id)
+                            </td>
+
+                            <td class="px-4 py-4 text-[#506F5C] font-semibold">
+                                @Html.DisplayFor(model => item.Name)
+                            </td>
+
+                            <td class="px-4 py-4 text-gray-700">
+                                @Html.DisplayFor(model => item.Description)
+                            </td>
+
+                            <td class="px-4 py-4 text-gray-700 whitespace-nowrap">
+                                @Html.DisplayFor(model => item.StartDate)
+                            </td>
+
+                            <td class="px-4 py-4 text-gray-700 whitespace-nowrap">
+                                @Html.DisplayFor(model => item.EstimatedCompletionDate)
+                            </td>
+
+                            <td class="px-4 py-4 text-gray-700 whitespace-nowrap">
+                                @Html.DisplayFor(model => item.CreatedAt)
+                            </td>
+
+                            <td class="px-4 py-4 text-gray-700">
+                                @Html.DisplayFor(model => item.Status)
+                            </td>
+
+                            <td class="px-4 py-4 text-gray-700">
+                                @Html.DisplayFor(model => item.ResponsibleUserName)
+                            </td>
+
+                            <td class="px-4 py-4">
+                                <div class="flex flex-wrap items-center gap-2">
+
+                                    @if (Context.Session.GetString("Role") == "Administrador" || Context.Session.GetString("Role") == "Tecnico")
+                                    {
+                                        <a asp-action="Create" asp-controller="Task" asp-route-id="@item.Id"
+                                           class="text-[#506F5C] hover:text-[#AD685F] font-semibold text-sm whitespace-nowrap transition-colors duration-200">
+                                            Agregar tarea
+                                        </a>
+
+                                        <a asp-action="Edit" asp-route-id="@item.Id"
+                                           class="bg-[#506F5C] hover:bg-[#3F5949] text-white text-sm font-medium px-3 py-1.5 rounded-md transition-colors duration-200">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete" asp-route-id="@item.Id"
+                                           class="bg-[#AD685F] hover:bg-[#96574F] text-white text-sm font-medium px-3 py-1.5 rounded-md transition-colors duration-200">
+                                            Delete
+                                        </a>
+                                    }
+
+                                    <a asp-action="Details" asp-route-id="@item.Id"
+                                       class="border border-[#506F5C] text-[#506F5C] hover:bg-[#506F5C] hover:text-white text-sm font-medium px-3 py-1.5 rounded-md transition-colors duration-200">
+                                        Details
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
