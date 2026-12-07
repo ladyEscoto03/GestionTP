@@ -1,4 +1,7 @@
-﻿using System.Net.Http.Headers;
+﻿using System.IdentityModel.Tokens.Jwt;
+using System.Net.Http.Headers;
+using System.Security.Claims;
+using static System.Collections.Specialized.BitVector32;
 
 namespace GestionTP.Services
 {
@@ -10,13 +13,27 @@ namespace GestionTP.Services
         {
             _httpContextAccessor = httpContextAccessor;
         }
-        protected override async Task<HttpResponseMessage> SendAsync( HttpRequestMessage request,CancellationToken cancellationToken)
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            var token = _httpContextAccessor.HttpContext?.Session.GetString("AccessToken");
+            var session = _httpContextAccessor.HttpContext?.Session;
+
+            var token = session?.GetString("AccessToken");
 
             if (!string.IsNullOrEmpty(token))
             {
-                request.Headers.Authorization =new AuthenticationHeaderValue("Bearer", token);
+                var handler = new JwtSecurityTokenHandler();
+                var jwt = handler.ReadJwtToken(token);
+
+                var role = jwt.Claims .FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
+
+           
+                if (!string.IsNullOrEmpty(role))
+                {
+                    session!.SetString("Role", role);
+                }
+
+                request.Headers.Authorization =
+                    new AuthenticationHeaderValue("Bearer", token);
             }
 
             return await base.SendAsync(request, cancellationToken);
