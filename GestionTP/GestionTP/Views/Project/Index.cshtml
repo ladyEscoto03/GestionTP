@@ -6,9 +6,16 @@
 
 <h1>Index</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+
+
+@if (Context.Session.GetString("Role") == "Administrador" || Context.Session.GetString("Role") == "Tecnico")
+{
+    <p>
+        <a asp-action="Create">Create New</a>
+    </p>
+}
+
+
 <table class="table">
     <thead>
         <tr>
@@ -69,10 +76,18 @@
                 @Html.DisplayFor(model => item.ResponsibleUserName)
             </td>
             <td>
-                <a asp-action="Create" asp-controller="Task" asp-route-id="@item.Id">Agregar tarea</a> |
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+
+                    @if (Context.Session.GetString("Role") == "Administrador" || Context.Session.GetString("Role") == "Tecnico")
+                    {
+<a asp-action="Create" asp-controller="Task" asp-route-id="@item.Id">Agregar tarea</a> 
+<a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    }
+
+               
+              
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> 
+                
             </td>
         </tr>
 }

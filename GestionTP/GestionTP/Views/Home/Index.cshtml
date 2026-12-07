@@ -2,7 +2,28 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+
+    <p>
+        <a asp-action="Index" asp-controller="Project">Gestion de proyectos</a>
+    </p>
+
+
+<p>
+    <a asp-action="Index" asp-controller="Task">Gestion de tareas</a>
+</p>
+
+@if (Context.Session.GetString("Role") == "Administrador")
+{
+    <p>
+        <a asp-action="Index" asp-controller="User">Gestion de usuarios</a>
+    </p>
+}
+@if (Context.Session.GetString("Role") == "Administrador")
+{
+
+    <p>
+        <a asp-action="Index" asp-controller="Dashboard">Dashboard</a>
+    </p>
+}
+
+

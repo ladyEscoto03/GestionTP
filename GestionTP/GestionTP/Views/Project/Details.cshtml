@@ -50,16 +50,21 @@
     <!-- Lista de tareas -->
     <div class="card shadow">
 
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h4>Tareas del proyecto</h4>
 
-            <a asp-controller="Task"
-               asp-action="Create"
-               asp-route-id="@Model.Id"
-               class="btn btn-success">
-                + Nueva tarea
-            </a>
-        </div>
+        @if (Context.Session.GetString("Role") == "Administrador" || Context.Session.GetString("Role") == "Tecnico")
+        {
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4>Tareas del proyecto</h4>
+
+                <a asp-controller="Task"
+                   asp-action="Create"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-success">
+                    + Nueva tarea
+                </a>
+            </div>
+        }
+      
 
         <div class="card-body">
 
