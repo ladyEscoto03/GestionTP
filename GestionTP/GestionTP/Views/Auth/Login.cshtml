@@ -1,44 +1,51 @@
 ﻿@model GestionTP.DTOs.LoginDto
 
-<h2 class="text-2xl font-bold text-[#506F5C] text-center mb-6">
+<h2 class="h3 fw-bold text-primary text-center mb-4">
     Iniciar sesión
 </h2>
-<form asp-controller="Auth" asp-action="Login" method="post"
-      class="bg-[#F9ECE5] p-6 rounded-xl shadow-md max-w-md mx-auto">
 
-    <div asp-validation-summary="ModelOnly"
-         class="text-[#AD685F] text-sm mb-3">
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+
+        <form asp-controller="Auth" asp-action="Login" method="post"
+              class="bg-light p-4 rounded-3 shadow">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-secondary small mb-3">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email"
+                       class="form-label text-primary fw-semibold">
+                    Correo electrónico
+                </label>
+
+                <input asp-for="Email" class="form-control" />
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Password"
+                       class="form-label text-primary fw-semibold">
+                    Contraseña
+                </label>
+
+                <input asp-for="Password" type="password"
+                       class="form-control" />
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary text-white fw-semibold py-2 w-100">
+                Iniciar sesión
+            </button>
+
+        </form>
+
     </div>
+</div>
 
-    <div class="mb-4">
-        <label asp-for="Email"
-               class="block text-[#506F5C] font-semibold mb-2">
-            Correo electrónico
-        </label>
-
-        <input asp-for="Email"
-               class="w-full px-4 py-2 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C]" />
-    </div>
-
-    <div class="mb-5">
-        <label asp-for="Password"
-               class="block text-[#506F5C] font-semibold mb-2">
-            Contraseña
-        </label>
-
-        <input asp-for="Password" type="password"
-               class="w-full px-4 py-2 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C]" />
-    </div>
-
-    <button type="submit"
-            class="w-full bg-[#506F5C] hover:bg-[#3F5949] text-white font-semibold py-2.5 rounded-lg transition-colors duration-200">
-        Iniciar sesión
-    </button>
-
-</form>
-<div class="mt-5">
+<div class="mt-4 text-center">
     <a asp-action="Register" asp-controller="Auth"
-       class="text-[#506F5C] font-semibold hover:text-[#AD685F] transition-colors duration-200">
-        Todavía no tienes una cuenta? 
+       class="text-primary fw-semibold text-decoration-none">
+        Todavía no tienes una cuenta?
     </a>
 </div>
