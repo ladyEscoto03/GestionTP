@@ -4,51 +4,55 @@
     ViewData["Title"] = "Edit";
 }
 
-<h1 class="text-3xl font-bold text-[#506F5C] mb-2">Editar usuario</h1>
+<h1 class="h2 fw-bold text-primary mb-3">Editar usuario</h1>
 
 <div class="row">
-    <div class="col-md-4 w-full max-w-2xl bg-[#F9ECE5] p-8 rounded-xl shadow-md border border-[#506F5C]/20">
+    <div class="col-md-6 col-lg-5">
+        <div class="bg-light p-4 rounded-3 shadow border">
 
-        <form asp-action="Edit" class="space-y-5">
+            <form asp-action="Edit">
 
-            <div asp-validation-summary="ModelOnly" class="text-red-600 text-sm"></div>
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
-            <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="Id" />
 
-            <div class="form-group">
-                <label asp-for="Name" class="block text-sm font-semibold text-[#506F5C] mb-2"></label>
-                <input asp-for="Name" class="w-full px-4 py-2.5 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C] focus:border-[#506F5C] transition" />
-                <span asp-validation-for="Name" class="text-red-600 text-sm"></span>
-            </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold text-primary"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
 
-            <div class="form-group">
-                <label asp-for="Email" class="block text-sm font-semibold text-[#506F5C] mb-2"></label>
-                <input asp-for="Email" class="w-full px-4 py-2.5 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C] focus:border-[#506F5C] transition" />
-                <span asp-validation-for="Email" class="text-red-600 text-sm"></span>
-            </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold text-primary"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
 
-            <div class="form-group">
-                <label asp-for="Role" class="block text-sm font-semibold text-[#506F5C] mb-2">Rol</label>
+                <div class="form-group mb-3">
+                    <label asp-for="Role" class="form-label fw-semibold text-primary">Rol</label>
 
-                <select asp-for="Role" class="w-full px-4 py-2.5 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C] transition">
-                    <option value="Administrador">Administrador</option>
-                    <option value="Cliente">Cliente</option>
-                    <option value="Tecnico">Técnico</option>
-                </select>
+                    <select asp-for="Role" class="form-select">
+                        <option value="Administrador">Administrador</option>
+                        <option value="Cliente">Cliente</option>
+                        <option value="Tecnico">Técnico</option>
+                    </select>
 
-                <span asp-validation-for="Role" class="text-red-600 text-sm"></span>
-            </div>
+                    <span asp-validation-for="Role" class="text-danger small"></span>
+                </div>
 
-            <div class="form-group pt-3">
-                <input type="submit" value="Guardar" class="w-full bg-[#506F5C] hover:bg-[#3F5949] text-white font-semibold py-3 px-6 rounded-lg cursor-pointer transition duration-200 shadow-sm" />
-            </div>
+                <div class="form-group pt-2">
+                    <input type="submit" value="Guardar" class="btn btn-primary text-white fw-semibold py-2 px-4 w-100 shadow-sm" />
+                </div>
 
-        </form>
+            </form>
+        </div>
     </div>
 </div>
 
-<div class="mt-6">
-    <a asp-action="Index" class="text-[#AD685F] hover:text-[#506F5C] font-semibold transition duration-200">Back to List</a>
+<div class="mt-4">
+    <a asp-action="Index" class="text-secondary fw-semibold text-decoration-none">
+        Back to List
+    </a>
 </div>
 
 @section Scripts {

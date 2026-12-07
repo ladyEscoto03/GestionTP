@@ -29,3 +29,34 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+:root {
+    --bs-primary: #506F5C;
+    --bs-secondary: #96574F;
+    --bs-light: #F9ECE5;
+    --bs-primary-rgb: 80, 111, 92;
+    --bs-secondary-rgb: 150, 87, 79;
+    --bs-light-rgb: 249, 236, 229;
+}
+.btn-primary {
+    --bs-btn-bg: #506F5C;
+    --bs-btn-border-color: #506F5C;
+    --bs-btn-hover-bg: #96574F;
+    --bs-btn-hover-border-color: #96574F;
+}
+
+.btn-secondary {
+    --bs-btn-bg: #96574F;
+    --bs-btn-border-color: #96574F;
+    --bs-btn-hover-bg: #506F5C;
+    --bs-btn-hover-border-color: #506F5C;
+}
+
+.table-primary {
+    --bs-table-bg: #506F5C;
+    --bs-table-color: #F9ECE5;
+    --bs-table-border-color: #F9ECE5;
+}
+
+.bg-light {
+    background-color: #F9ECE5 !important;
+}
