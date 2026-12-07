@@ -2,28 +2,26 @@
     ViewData["Title"] = "Home Page";
 }
 
+<p class="mb-4">
+    <a asp-action="Index" asp-controller="Project"
+       class="block bg-[#506F5C] hover:bg-[#3F5949] text-white font-semibold px-6 py-4 rounded-xl shadow-md transition-colors duration-200">
+        Gestión de proyectos
+    </a>
+</p>
 
-    <p>
-        <a asp-action="Index" asp-controller="Project">Gestion de proyectos</a>
-    </p>
-
-
-<p>
-    <a asp-action="Index" asp-controller="Task">Gestion de tareas</a>
+<p class="mb-4">
+    <a asp-action="Index" asp-controller="Task"
+       class="block bg-[#506F5C] hover:bg-[#3F5949] text-white font-semibold px-6 py-4 rounded-xl shadow-md transition-colors duration-200">
+        Gestión de tareas
+    </a>
 </p>
 
 @if (Context.Session.GetString("Role") == "Administrador")
 {
-    <p>
-        <a asp-action="Index" asp-controller="User">Gestion de usuarios</a>
+    <p class="mb-4">
+        <a asp-action="Index" asp-controller="User"
+           class="block bg-[#AD685F] hover:bg-[#96574F] text-white font-semibold px-6 py-4 rounded-xl shadow-md transition-colors duration-200">
+            Gestión de usuarios
+        </a>
     </p>
 }
-@if (Context.Session.GetString("Role") == "Administrador")
-{
-
-    <p>
-        <a asp-action="Index" asp-controller="Dashboard">Dashboard</a>
-    </p>
-}
-
-
