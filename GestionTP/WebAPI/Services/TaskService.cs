@@ -1,18 +1,21 @@
-﻿using System.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Data;
+using System.Security.Claims;
 using WebAPI.DTOs;
 using WebAPI.Models;
 using Task = WebAPI.Models.Task;
-using Microsoft.EntityFrameworkCore;
 
 namespace WebAPI.Services
 {
     public class TaskService : ITaskService
     {
         private readonly WebAPIContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public TaskService(WebAPIContext context)
+        public TaskService(WebAPIContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
         public async Task<CreateTask> CreateTaskAsync(CreateTask dto)
         {
@@ -45,22 +48,34 @@ namespace WebAPI.Services
 
         public async Task<List<GetTasksDto>> GetTasksAsync()
         {
+            var user = _httpContextAccessor.HttpContext!.User;
 
-            return await _context.Tasks.Select(t=> new GetTasksDto(
-                t.Id,
-                t.Title,
-                t.Description,
-                t.CreatedAt,
-                t.DueDate,
-                t.Status.Name,
-                t.AssignedUser.Name,
-                t.Project.Name,
-                t.Priority.Name,
-                t.AssignedUserId,
-               t.ProjectId,
-               t.PriorityId,
-               t.StatusId
-                )).ToListAsync();
+            int userId = int.Parse(
+                user.FindFirst(ClaimTypes.NameIdentifier)!.Value
+            );
+
+            string? role = user.FindFirst(ClaimTypes.Role)?.Value;
+
+            bool isAdmin = role == "Administrador";
+
+            return await _context.Tasks
+                .Where(t => isAdmin || t.AssignedUserId == userId)
+                .Select(t => new GetTasksDto(
+                    t.Id,
+                    t.Title,
+                    t.Description,
+                    t.CreatedAt,
+                    t.DueDate,
+                    t.Status.Name,
+                    t.AssignedUser.Name,
+                    t.Project.Name,
+                    t.Priority.Name,
+                    t.AssignedUserId,
+                    t.ProjectId,
+                    t.PriorityId,
+                    t.StatusId
+                ))
+                .ToListAsync();
         }
         public async Task<GetTasksDto?> GetTaskByIdAsync(int id)
         {
