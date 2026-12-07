@@ -1,6 +1,7 @@
-﻿using WebAPI.DTOs;
-using WebAPI.Models;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using WebAPI.DTOs;
+using WebAPI.Models;
 
 namespace WebAPI.Services
 {
@@ -18,7 +19,10 @@ namespace WebAPI.Services
 
             user.Name= dto.Name;
             user.Email= dto.Email;
-            user.Password= dto.Password;
+           
+
+            var hashedPassword = new PasswordHasher<User>().HashPassword(user, dto.Password);
+            user.Password = hashedPassword;
             user.CreatedDate= DateTime.Now;
             user.Enabled= true;
 
