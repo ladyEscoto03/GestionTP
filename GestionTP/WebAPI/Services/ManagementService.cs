@@ -37,13 +37,12 @@ namespace WebAPI.Services
 
         public async Task<List<UserManagementDto>> GetUsersManagementDtoAsync()
         {
-            var users = await _context.Users
+            var users = await _context.Users.Where(user => user.Enabled==true &&(user.Role.Name=="Administrador"|| user.Role.Name=="Tecnico") )
                 .Select(user => new UserManagementDto(
                     user.Id,
                     user.Name,
                     user.Email
-                ))
-                .ToListAsync();
+                )).ToListAsync();
 
             return users;
         }
