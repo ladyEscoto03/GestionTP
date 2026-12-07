@@ -28,7 +28,7 @@ namespace WebAPI.Services
             var statuses = await _context.Statuses
                 .Select(status => new StatusManagementDto(
                     status.Id,
-                    status.Name
+                    status.Name + " - "+ status.ApplicationEntity
                 ))
                 .ToListAsync();
 
