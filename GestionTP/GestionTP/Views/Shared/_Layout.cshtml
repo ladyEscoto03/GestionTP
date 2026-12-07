@@ -27,6 +27,18 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
+                    @if (!string.IsNullOrEmpty(Context.Session.GetString("AccessToken")))
+                    {
+                        <form asp-controller="Auth"
+                              asp-action="Logout"
+                              method="post">
+
+                            <button type="submit" class="btn btn-danger">
+                                Cerrar sesión
+                            </button>
+
+                        </form>
+                    }
                 </div>
             </div>
         </nav>
