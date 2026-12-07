@@ -4,64 +4,114 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Create</h1>
+<h1 class="text-3xl font-bold text-[#506F5C] mb-2">
+    Create
+</h1>
 
-<h4>Project</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<h4 class="text-lg font-medium text-[#506F5C]/80 mb-4">
+    Project
+</h4>
 
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
+<hr class="border-[#506F5C]/30 mb-6" />
+
+<div class="flex flex-col">
+    <div class="w-full max-w-xl">
+
+        <form asp-action="Create"
+              class="bg-[#F9ECE5] p-6 md:p-8 rounded-xl shadow-md">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-[#AD685F] text-sm mb-4">
             </div>
 
-            <div class="form-group">
-                <label asp-for="Description" class="control-label"></label>
-                <input asp-for="Description" class="form-control" />
-                <span asp-validation-for="Description" class="text-danger"></span>
+            <div class="mb-4">
+                <label asp-for="Name"
+                       class="block text-[#506F5C] font-semibold mb-2">
+                </label>
+
+                <input asp-for="Name"
+                       class="w-full px-4 py-2 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C]" />
+
+                <span asp-validation-for="Name"
+                      class="text-[#AD685F] text-sm">
+                </span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="StartDate" class="control-label"></label>
-                <input asp-for="StartDate" class="form-control" />
-                <span asp-validation-for="StartDate" class="text-danger"></span>
+            <div class="mb-4">
+                <label asp-for="Description"
+                       class="block text-[#506F5C] font-semibold mb-2">
+                </label>
+
+                <input asp-for="Description"
+                       class="w-full px-4 py-2 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C]" />
+
+                <span asp-validation-for="Description"
+                      class="text-[#AD685F] text-sm">
+                </span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="EstimatedCompletionDate" class="control-label"></label>
-                <input asp-for="EstimatedCompletionDate" class="form-control" />
-                <span asp-validation-for="EstimatedCompletionDate" class="text-danger"></span>
+            <div class="mb-4">
+                <label asp-for="StartDate"
+                       class="block text-[#506F5C] font-semibold mb-2">
+                </label>
+
+                <input asp-for="StartDate"
+                       class="w-full px-4 py-2 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C]" />
+
+                <span asp-validation-for="StartDate"
+                      class="text-[#AD685F] text-sm">
+                </span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="ResponsibleUserId" class="control-label">Usuario responsable</label>
+            <div class="mb-4">
+                <label asp-for="EstimatedCompletionDate"
+                       class="block text-[#506F5C] font-semibold mb-2">
+                </label>
 
-                <select asp-for="ResponsibleUserId" class="form-select">
+                <input asp-for="EstimatedCompletionDate"
+                       class="w-full px-4 py-2 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C]" />
+
+                <span asp-validation-for="EstimatedCompletionDate"
+                      class="text-[#AD685F] text-sm">
+                </span>
+            </div>
+
+            <div class="mb-5">
+                <label asp-for="ResponsibleUserId"
+                       class="block text-[#506F5C] font-semibold mb-2">
+                    Usuario responsable
+                </label>
+
+                <select asp-for="ResponsibleUserId"
+                        class="w-full px-4 py-2 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C]">
+
                     <option value="">Seleccione un usuario</option>
 
                     @foreach (var user in ViewBag.Users)
                     {
                         <option value="@user.Id">@user.Name</option>
                     }
+
                 </select>
 
-                <span asp-validation-for="ResponsibleUserId" class="text-danger"></span>
+                <span asp-validation-for="ResponsibleUserId"
+                      class="text-[#AD685F] text-sm">
+                </span>
             </div>
 
-
-
-           
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+            <div class="mt-6">
+                <input type="submit" value="Create"
+                       class="w-full bg-[#506F5C] hover:bg-[#3F5949] text-white font-semibold py-2.5 px-4 rounded-lg cursor-pointer transition-colors duration-200" />
             </div>
+
         </form>
+
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<div class="mt-5">
+    <a asp-action="Index"
+       class="text-[#506F5C] font-semibold hover:text-[#AD685F] transition-colors duration-200">
+        Back to List
+    </a>
 </div>
