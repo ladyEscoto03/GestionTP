@@ -15,7 +15,7 @@ namespace WebAPI.Services
 
 
 
-        public string GenerateTokenAsync(string email, string password)
+        public string GenerateTokenAsync(string email, string role)
         {
             var key = configuration["Jwt:Secret"]!;
 
@@ -30,6 +30,7 @@ namespace WebAPI.Services
             {
                 Subject = new System.Security.Claims.ClaimsIdentity([
                     new Claim(ClaimTypes.Email, email),
+                    new Claim(ClaimTypes.Role, role)
                 ]),
 
                 Expires = DateTime.UtcNow.AddMinutes(

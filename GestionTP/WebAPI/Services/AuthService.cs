@@ -18,7 +18,7 @@ namespace WebAPI.Services
         }
         public async Task<string?> LoginAsync(LoginDto dto)
         {
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+            var user = await _context.Users.Include(u => u.Role).FirstOrDefaultAsync(u => u.Email == dto.Email);
 
             if (user ==null)
             {
@@ -32,7 +32,7 @@ namespace WebAPI.Services
             }
 
 
-            return _tokenService.GenerateTokenAsync(user.Email, dto.Password);
+            return _tokenService.GenerateTokenAsync(user.Email, user.Role.Name);
         }
 
         public async Task<bool> RegisterAsync(RegisterDto dto)
