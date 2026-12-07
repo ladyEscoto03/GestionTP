@@ -4,87 +4,88 @@
     ViewData["Title"] = "Delete";
 }
 
-<h1 class="text-3xl font-bold text-[#506F5C] mb-3">
+<h1 class="h2 fw-bold text-primary mb-3">
     Eliminar proyecto
 </h1>
 
-<h3 class="text-lg text-[#AD685F] font-semibold mb-6">
+<h3 class="h5 text-secondary fw-semibold mb-4">
     Estas seguro de eliminar este proyecto ?
 </h3>
 
-<div class="bg-[#F9ECE5] p-6 md:p-8 rounded-xl shadow-md max-w-3xl">
+<div class="row">
+    <div class="col-12 col-lg-8">
+        <div class="bg-light p-4 rounded-3 shadow">
 
+            <dl class="row mb-3">
+                <dt class="col-sm-4 fw-semibold text-primary">
+                    @Html.DisplayNameFor(model => model.Name)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Name)
+                </dd>
+            </dl>
 
-    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
-        <dt class="font-semibold text-[#506F5C]">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class="sm:col-span-2 text-gray-700">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-    </dl>
+            <dl class="row mb-3">
+                <dt class="col-sm-4 fw-semibold text-primary">
+                    @Html.DisplayNameFor(model => model.Description)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Description)
+                </dd>
+            </dl>
 
-    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
-        <dt class="font-semibold text-[#506F5C]">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class="sm:col-span-2 text-gray-700">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-    </dl>
+            <dl class="row mb-3">
+                <dt class="col-sm-4 fw-semibold text-primary">
+                    @Html.DisplayNameFor(model => model.StartDate)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.StartDate)
+                </dd>
+            </dl>
 
-    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
-        <dt class="font-semibold text-[#506F5C]">
-            @Html.DisplayNameFor(model => model.StartDate)
-        </dt>
-        <dd class="sm:col-span-2 text-gray-700">
-            @Html.DisplayFor(model => model.StartDate)
-        </dd>
-    </dl>
+            <dl class="row mb-3">
+                <dt class="col-sm-4 fw-semibold text-primary">
+                    @Html.DisplayNameFor(model => model.EstimatedCompletionDate)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.EstimatedCompletionDate)
+                </dd>
+            </dl>
 
-    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
-        <dt class="font-semibold text-[#506F5C]">
-            @Html.DisplayNameFor(model => model.EstimatedCompletionDate)
-        </dt>
-        <dd class="sm:col-span-2 text-gray-700">
-            @Html.DisplayFor(model => model.EstimatedCompletionDate)
-        </dd>
-    </dl>
+            <dl class="row mb-3">
+                <dt class="col-sm-4 fw-semibold text-primary">
+                    @Html.DisplayNameFor(model => model.CreatedAt)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.CreatedAt)
+                </dd>
+            </dl>
 
-    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
-        <dt class="font-semibold text-[#506F5C]">
-            @Html.DisplayNameFor(model => model.CreatedAt)
-        </dt>
-        <dd class="sm:col-span-2 text-gray-700">
-            @Html.DisplayFor(model => model.CreatedAt)
-        </dd>
-    </dl>
+            <dl class="row mb-4">
+                <dt class="col-sm-4 fw-semibold text-primary">
+                    @Html.DisplayNameFor(model => model.ResponsibleUserName)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.ResponsibleUserName)
+                </dd>
+            </dl>
 
-    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6">
-        <dt class="font-semibold text-[#506F5C]">
-            @Html.DisplayNameFor(model => model.ResponsibleUserName)
-        </dt>
-        <dd class="sm:col-span-2 text-gray-700">
-            @Html.DisplayFor(model => model.ResponsibleUserName)
-        </dd>
-    </dl>
+            <hr class="mb-4" />
 
-    <hr class="border-[#506F5C]/30 mb-5" />
+            <form asp-action="Delete" class="d-flex flex-wrap align-items-center gap-3">
 
-    <form asp-action="Delete" class="flex flex-wrap items-center gap-4">
+                <input type="hidden" asp-for="Id" />
 
-        <input type="hidden" asp-for="Id" />
+                <input type="submit" value="Eliminar"
+                       class="btn btn-secondary text-white fw-semibold py-2 px-4" />
 
-        <input type="submit" value="Eliminar"
-               class="bg-[#AD685F] hover:bg-[#96574F] text-white font-semibold py-2.5 px-6 rounded-lg cursor-pointer transition-colors duration-200" />
+                <a asp-action="Index"
+                   class="text-primary fw-semibold text-decoration-none">
+                    Regresar
+                </a>
 
-        |
+            </form>
 
-        <a asp-action="Index"
-           class="text-[#506F5C] font-semibold hover:text-[#AD685F] transition-colors duration-200">
-            Regresar
-        </a>
-
-    </form>
-
+        </div>
+    </div>
 </div>

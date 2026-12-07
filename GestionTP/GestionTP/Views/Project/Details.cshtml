@@ -1,48 +1,48 @@
 @model GestionTP.DTOs.GetProjectsDto
 
-<div class="max-w-7xl mx-auto px-4 py-8">
+<div class="container py-4">
 
-    <div class="bg-[#F9ECE5] rounded-xl shadow-md mb-8 overflow-hidden">
+    <div class="bg-light rounded-3 shadow mb-4 overflow-hidden">
 
-        <div class="bg-[#506F5C] text-white px-6 py-4">
-            <h3 class="text-xl font-bold">
+        <div class="bg-primary text-white px-4 py-3">
+            <h3 class="h5 fw-bold mb-0">
                 Detalles del proyecto
             </h3>
         </div>
 
-        <div class="p-6">
+        <div class="p-4">
 
-            <h4 class="text-2xl font-bold text-[#506F5C] mb-4">
+            <h4 class="h3 fw-bold text-primary mb-4">
                 @Model.Name
             </h4>
 
-            <p class="text-gray-700 mb-6">
-                <strong class="text-[#506F5C]">Descripción:</strong>
+            <p class="mb-4">
+                <strong class="text-primary">Descripción:</strong>
                 @Model.Description
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="row g-4">
 
-                <div>
-                    <p class="mb-4 text-gray-700">
-                        <strong class="text-[#506F5C]">Fecha de inicio:</strong>
+                <div class="col-md-6">
+                    <p class="mb-3">
+                        <strong class="text-primary">Fecha de inicio:</strong>
                         @Model.StartDate.ToString("dd/MM/yyyy")
                     </p>
 
-                    <p class="mb-4 text-gray-700">
-                        <strong class="text-[#506F5C]">Fecha estimada de finalización:</strong>
+                    <p class="mb-3">
+                        <strong class="text-primary">Fecha estimada de finalización:</strong>
                         @(Model.EstimatedCompletionDate?.ToString("dd/MM/yyyy") ?? "No definida")
                     </p>
                 </div>
 
-                <div>
-                    <p class="mb-4 text-gray-700">
-                        <strong class="text-[#506F5C]">Estado:</strong>
+                <div class="col-md-6">
+                    <p class="mb-3">
+                        <strong class="text-primary">Estado:</strong>
                         @Model.Status
                     </p>
 
-                    <p class="mb-4 text-gray-700">
-                        <strong class="text-[#506F5C]">Responsable:</strong>
+                    <p class="mb-3">
+                        <strong class="text-primary">Responsable:</strong>
                         @Model.ResponsibleUserName
                     </p>
                 </div>
@@ -52,75 +52,71 @@
         </div>
     </div>
 
-
-
-    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+    <div class="bg-light rounded-3 shadow overflow-hidden">
 
         @if (Context.Session.GetString("Role") == "Administrador" || Context.Session.GetString("Role") == "Tecnico")
         {
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#506F5C] px-6 py-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 bg-primary px-4 py-3">
 
-                <h4 class="text-xl font-bold text-white">
+                <h4 class="h5 fw-bold text-white mb-0">
                     Tareas del proyecto
                 </h4>
 
                 <a asp-controller="Task"
                    asp-action="Create"
                    asp-route-id="@Model.Id"
-                   class="bg-[#AD685F] hover:bg-[#96574F] text-white font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200">
+                   class="btn btn-secondary text-white fw-semibold px-4 py-2">
                     + Nueva tarea
                 </a>
 
             </div>
         }
 
-        <div class="p-6">
+        <div class="p-4">
 
             @if (Model.ListTasks != null && Model.ListTasks.Any())
             {
-                <div class="overflow-x-auto rounded-lg border border-[#506F5C]/20">
+                <div class="table-responsive rounded-3 border">
 
-                    <table class="w-full text-left border-collapse">
+                    <table class="table table-hover align-middle mb-0">
 
-                        <thead class="bg-[#506F5C] text-white">
+                        <thead class="table-primary text-white">
                             <tr>
-                                <th class="px-4 py-3 font-semibold whitespace-nowrap">Título</th>
-                                <th class="px-4 py-3 font-semibold whitespace-nowrap">Descripción</th>
-                                <th class="px-4 py-3 font-semibold whitespace-nowrap">Fecha de creación</th>
-                                <th class="px-4 py-3 font-semibold whitespace-nowrap">Fecha límite</th>
-                                <th class="px-4 py-3 font-semibold whitespace-nowrap">Responsable</th>
-                                <th class="px-4 py-3 font-semibold whitespace-nowrap">Estado</th>
-                                <th class="px-4 py-3 font-semibold whitespace-nowrap">Prioridad</th>
+                                <th class="px-4 py-3 fw-semibold text-nowrap">Título</th>
+                                <th class="px-4 py-3 fw-semibold text-nowrap">Descripción</th>
+                                <th class="px-4 py-3 fw-semibold text-nowrap">Fecha de creación</th>
+                                <th class="px-4 py-3 fw-semibold text-nowrap">Fecha límite</th>
+                                <th class="px-4 py-3 fw-semibold text-nowrap">Responsable</th>
+                                <th class="px-4 py-3 fw-semibold text-nowrap">Estado</th>
+                                <th class="px-4 py-3 fw-semibold text-nowrap">Prioridad</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             @foreach (var task in Model.ListTasks)
                             {
-                                <tr class="border-b border-[#506F5C]/15 even:bg-[#F9ECE5]/60 hover:bg-[#F9ECE5] transition-colors duration-150">
+                                <tr>
+                                    <td class="px-4 py-3">@task.Title</td>
 
-                                    <td class="px-4 py-3 text-gray-800">@task.Title</td>
+                                    <td class="px-4 py-3">@task.Description</td>
 
-                                    <td class="px-4 py-3 text-gray-700">@task.Description</td>
-
-                                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                                    <td class="px-4 py-3 text-nowrap">
                                         @task.CreatedAt.ToString("dd/MM/yyyy")
                                     </td>
 
-                                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                                    <td class="px-4 py-3 text-nowrap">
                                         @(task.DueDate?.ToString("dd/MM/yyyy") ?? "Sin fecha")
                                     </td>
 
-                                    <td class="px-4 py-3 text-gray-700">@task.ResponsibleUserName</td>
+                                    <td class="px-4 py-3">@task.ResponsibleUserName</td>
 
                                     <td class="px-4 py-3">
-                                        <span class="inline-block bg-[#506F5C]/15 text-[#506F5C] font-semibold text-sm px-3 py-1 rounded-full">
+                                        <span class="badge bg-primary text-white fw-semibold rounded-pill px-3 py-2">
                                             @task.Status
                                         </span>
                                     </td>
 
-                                    <td class="px-4 py-3 text-gray-700">@task.Priority</td>
-
+                                    <td class="px-4 py-3">@task.Priority</td>
                                 </tr>
                             }
                         </tbody>
@@ -131,7 +127,7 @@
             }
             else
             {
-                <div class="bg-[#F9ECE5] border border-[#506F5C]/20 text-[#506F5C] px-5 py-4 rounded-lg">
+                <div class="bg-light border rounded-3 text-primary px-4 py-3">
                     Este proyecto todavía no tiene tareas registradas.
                 </div>
             }
@@ -139,9 +135,9 @@
         </div>
     </div>
 
-    <div class="mt-6">
+    <div class="mt-4">
         <a asp-action="Index"
-           class="inline-block bg-[#506F5C] hover:bg-[#3F5949] text-white font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200">
+           class="btn btn-primary text-white fw-semibold px-4 py-2">
             Volver a proyectos
         </a>
     </div>
