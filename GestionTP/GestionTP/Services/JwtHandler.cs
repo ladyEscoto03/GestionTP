@@ -25,11 +25,15 @@ namespace GestionTP.Services
                 var jwt = handler.ReadJwtToken(token);
 
                 var role = jwt.Claims .FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
+                var userName = jwt.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
 
-           
                 if (!string.IsNullOrEmpty(role))
                 {
                     session!.SetString("Role", role);
+                }
+                if (!string.IsNullOrEmpty(userName))
+                {
+                    session!.SetString("UserName", userName);
                 }
 
                 request.Headers.Authorization =
