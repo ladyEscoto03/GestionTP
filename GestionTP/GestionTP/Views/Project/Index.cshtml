@@ -7,7 +7,7 @@
 <div class="max-w-7xl mx-auto px-4 py-8">
 
     <h1 class="text-3xl font-bold text-[#506F5C] mb-6">
-        Index
+        Listado de proyectos
     </h1>
 
     @if (Context.Session.GetString("Role") == "Administrador" || Context.Session.GetString("Role") == "Tecnico")
@@ -114,18 +114,18 @@
 
                                         <a asp-action="Edit" asp-route-id="@item.Id"
                                            class="bg-[#506F5C] hover:bg-[#3F5949] text-white text-sm font-medium px-3 py-1.5 rounded-md transition-colors duration-200">
-                                            Edit
+                                            Editar
                                         </a>
 
                                         <a asp-action="Delete" asp-route-id="@item.Id"
                                            class="bg-[#AD685F] hover:bg-[#96574F] text-white text-sm font-medium px-3 py-1.5 rounded-md transition-colors duration-200">
-                                            Delete
+                                            Eliminar
                                         </a>
                                     }
 
                                     <a asp-action="Details" asp-route-id="@item.Id"
                                        class="border border-[#506F5C] text-[#506F5C] hover:bg-[#506F5C] hover:text-white text-sm font-medium px-3 py-1.5 rounded-md transition-colors duration-200">
-                                        Details
+                                        Detalles
                                     </a>
 
                                 </div>
