@@ -13,13 +13,13 @@ builder.Services.AddHttpClient<IUserService, UserService>(client =>
     client.BaseAddress = new Uri(
         builder.Configuration["ApiSettings:BaseUrl"]!
     );
-});
+}).AddHttpMessageHandler<JwtHandler>();
 builder.Services.AddHttpClient<IProjectService, ProjectService>(client =>
 {
     client.BaseAddress = new Uri(
         builder.Configuration["ApiSettings:BaseUrl"]!
     );
-});
+}).AddHttpMessageHandler<JwtHandler>();
 builder.Services.AddHttpClient<IManagementService, ManagementService>(client =>
 {
     client.BaseAddress = new Uri(
@@ -31,13 +31,13 @@ builder.Services.AddHttpClient<ITaskService, TaskService>(client =>
     client.BaseAddress = new Uri(
         builder.Configuration["ApiSettings:BaseUrl"]!
     );
-});
+}).AddHttpMessageHandler<JwtHandler>();
 builder.Services.AddHttpClient<IDashboardService, DashboardService>(client =>
 {
     client.BaseAddress = new Uri(
         builder.Configuration["ApiSettings:BaseUrl"]!
     );
-});
+}).AddHttpMessageHandler<JwtHandler>();
 builder.Services.AddHttpClient<IAuthService, AuthService>(client =>
 {
     client.BaseAddress = new Uri(
@@ -46,6 +46,7 @@ builder.Services.AddHttpClient<IAuthService, AuthService>(client =>
 });
 
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddTransient<JwtHandler>();
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
@@ -72,7 +73,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Auth}/{action=Login}/{id?}")
     .WithStaticAssets();
 
 

@@ -30,8 +30,6 @@ namespace WebAPI.Services
             {
                 Subject = new System.Security.Claims.ClaimsIdentity([
                     new Claim(ClaimTypes.Email, email),
-                    new Claim(ClaimTypes.Role, "Admin"),
-                    new Claim("user-function", "123")
                 ]),
 
                 Expires = DateTime.UtcNow.AddMinutes(
