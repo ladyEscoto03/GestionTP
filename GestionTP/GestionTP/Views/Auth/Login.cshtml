@@ -1,20 +1,34 @@
 ﻿@model GestionTP.DTOs.LoginDto
 
-<form asp-controller="Auth" asp-action="Login" method="post">
+<form asp-controller="Auth" asp-action="Login" method="post"
+      class="bg-[#F9ECE5] p-6 rounded-xl shadow-md max-w-md mx-auto">
 
-    <div asp-validation-summary="ModelOnly"></div>
-
-    <div class="mb-3">
-        <label asp-for="Email">Correo electrónico</label>
-        <input asp-for="Email" class="form-control" />
+    <div asp-validation-summary="ModelOnly"
+         class="text-[#AD685F] text-sm mb-3">
     </div>
 
-    <div class="mb-3">
-        <label asp-for="Password">Contraseña</label>
-        <input asp-for="Password" type="password" class="form-control" />
+    <div class="mb-4">
+        <label asp-for="Email"
+               class="block text-[#506F5C] font-semibold mb-2">
+            Correo electrónico
+        </label>
+
+        <input asp-for="Email"
+               class="w-full px-4 py-2 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C]" />
     </div>
 
-    <button type="submit" class="btn btn-primary">
+    <div class="mb-5">
+        <label asp-for="Password"
+               class="block text-[#506F5C] font-semibold mb-2">
+            Contraseña
+        </label>
+
+        <input asp-for="Password" type="password"
+               class="w-full px-4 py-2 rounded-lg border border-[#506F5C]/40 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#506F5C]" />
+    </div>
+
+    <button type="submit"
+            class="w-full bg-[#506F5C] hover:bg-[#3F5949] text-white font-semibold py-2.5 rounded-lg transition-colors duration-200">
         Iniciar sesión
     </button>
 
