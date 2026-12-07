@@ -4,64 +4,92 @@
     ViewData["Title"] = "Delete";
 }
 
-<h1>Delete</h1>
+<h1 class="text-3xl font-bold text-[#506F5C] mb-3">
+    Delete
+</h1>
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>GestionTP.Models.Project</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
+<h3 class="text-lg text-[#AD685F] font-semibold mb-6">
+    Are you sure you want to delete this?
+</h3>
+
+<div class="bg-[#F9ECE5] p-6 md:p-8 rounded-xl shadow-md max-w-3xl">
+
+    <h4 class="text-xl font-semibold text-[#506F5C] mb-4">
+        GestionTP.Models.Project
+    </h4>
+
+    <hr class="border-[#506F5C]/30 mb-5" />
+
+    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+        <dt class="font-semibold text-[#506F5C]">
             @Html.DisplayNameFor(model => model.Name)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="sm:col-span-2 text-gray-700">
             @Html.DisplayFor(model => model.Name)
         </dd>
     </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
+
+    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+        <dt class="font-semibold text-[#506F5C]">
             @Html.DisplayNameFor(model => model.Description)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="sm:col-span-2 text-gray-700">
             @Html.DisplayFor(model => model.Description)
         </dd>
     </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
+
+    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+        <dt class="font-semibold text-[#506F5C]">
             @Html.DisplayNameFor(model => model.StartDate)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="sm:col-span-2 text-gray-700">
             @Html.DisplayFor(model => model.StartDate)
         </dd>
     </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
+
+    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+        <dt class="font-semibold text-[#506F5C]">
             @Html.DisplayNameFor(model => model.EstimatedCompletionDate)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="sm:col-span-2 text-gray-700">
             @Html.DisplayFor(model => model.EstimatedCompletionDate)
         </dd>
     </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
+
+    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+        <dt class="font-semibold text-[#506F5C]">
             @Html.DisplayNameFor(model => model.CreatedAt)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="sm:col-span-2 text-gray-700">
             @Html.DisplayFor(model => model.CreatedAt)
         </dd>
     </dl>
-  
-    <dl class="row">
-        <dt class = "col-sm-2">
+
+    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6">
+        <dt class="font-semibold text-[#506F5C]">
             @Html.DisplayNameFor(model => model.ResponsibleUserName)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="sm:col-span-2 text-gray-700">
             @Html.DisplayFor(model => model.ResponsibleUserName)
         </dd>
     </dl>
-    <form asp-action="Delete">
+
+    <hr class="border-[#506F5C]/30 mb-5" />
+
+    <form asp-action="Delete" class="flex flex-wrap items-center gap-4">
+
         <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
+
+        <input type="submit" value="Delete"
+               class="bg-[#AD685F] hover:bg-[#96574F] text-white font-semibold py-2.5 px-6 rounded-lg cursor-pointer transition-colors duration-200" />
+
+        |
+
+        <a asp-action="Index"
+           class="text-[#506F5C] font-semibold hover:text-[#AD685F] transition-colors duration-200">
+            Back to List
+        </a>
+
     </form>
+
 </div>
