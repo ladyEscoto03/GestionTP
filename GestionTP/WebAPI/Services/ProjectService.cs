@@ -1,6 +1,7 @@
-﻿using WebAPI.DTOs;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
+using WebAPI.DTOs;
 using WebAPI.Models;
-using Microsoft.EntityFrameworkCore;
 
 namespace WebAPI.Services
 {
@@ -8,10 +9,11 @@ namespace WebAPI.Services
     {
 
         private readonly WebAPIContext _context;
-
-        public ProjectService(WebAPIContext context)
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        public ProjectService(WebAPIContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public async Task<CreatedProjectDto> CreateProjectAsync(CreatedProjectDto dto)
@@ -42,8 +44,22 @@ namespace WebAPI.Services
 
         public async Task<List<GetProjectsDto>> GetProjectsAsync()
         {
+            var user = _httpContextAccessor.HttpContext!.User;
+
+            int userId = int.Parse(
+                user.FindFirst(ClaimTypes.NameIdentifier)!.Value
+            );
+
+            string? role = user.FindFirst(ClaimTypes.Role)?.Value;
+
+            bool isAdmin = role == "Administrador";
+
             return await _context.Projects
                 .Where(p => !p.IsDeleted)
+                .Where(p => isAdmin ||
+                    p.ResponsibleUserId == userId ||
+                    p.Tasks.Any(t => t.AssignedUserId == userId)
+                )
                 .Select(p => new GetProjectsDto(
                     p.Id,
                     p.Name,
@@ -55,21 +71,23 @@ namespace WebAPI.Services
                     p.StatusId,
                     p.ResponsibleUser.Name,
                     p.ResponsibleUserId,
-                    p.Tasks.Select(t => new GetTasksDto(
-                        t.Id,
-                        t.Title,
-                        t.Description,
-                        t.CreatedAt,
-                        t.DueDate,
-                        t.Status.Name,
-                        t.AssignedUser.Name,
-                        t.Project.Name,
-                        t.Priority.Name,
-                           t.AssignedUserId,
-               t.ProjectId,
-               t.PriorityId,
-               t.StatusId
-                    )).ToList()
+                    p.Tasks
+                        .Where(t => isAdmin || t.AssignedUserId == userId)
+                        .Select(t => new GetTasksDto(
+                            t.Id,
+                            t.Title,
+                            t.Description,
+                            t.CreatedAt,
+                            t.DueDate,
+                            t.Status.Name,
+                            t.AssignedUser.Name,
+                            t.Project.Name,
+                            t.Priority.Name,
+                            t.AssignedUserId,
+                            t.ProjectId,
+                            t.PriorityId,
+                            t.StatusId
+                        )).ToList()
                 ))
                 .ToListAsync();
         }
