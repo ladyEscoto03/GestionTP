@@ -18,7 +18,7 @@ namespace WebAPI.Services
         }
         public async Task<string?> LoginAsync(LoginDto dto)
         {
-            var user = await _context.Users.Include(u => u.Role).FirstOrDefaultAsync(u => u.Email == dto.Email);
+            var user = await _context.Users.Include(u => u.Role).Where(u=>u.Enabled==true).FirstOrDefaultAsync(u => u.Email == dto.Email);
 
             if (user ==null)
             {
